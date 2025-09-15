@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewBag.Title = "Compliant";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+@section styling{
+    <style>
+        .row.vdivide [class*='col-']:not(:last-child):after {
+            background: #e0e0e0;
+            width: 1px;
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            min-height: 70px;
+        }
+    </style>
+<link href="http://netdna.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.css" rel="stylesheet">
+ <link href="path/to/themes/krajee-svg/theme.css" media="all" rel="stylesheet" type="text/css" />   
+}
+
+<section class="content-header">
+    <h1>
+        Welcome
+        <small>Swift Cargo App - Compliant Center</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+    </ol>
+</section>
+
+
+    <section class="content container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-warning">
+                    <div class="box-header">
+                      
+                    </div>
+                    <div class="box-body">
+                        <div class="col-sm-12">
+                            <div class="row vdivide">
+                                <div class="col-sm-4 ">
+                                    <img class="img-circle img-responsive img-lg" src="~/images/avatar5.png">
+                                    <br/>
+                                    <p class="text-sm text-center text"><b>Rimsha Ayesha<br /> rimshamanzoor04@gmail.com</b><br/>
+                                        <input id="input-1-xs" class="rating rating-loading"  data-min="0" value="1.5" data-max="5" data-step="0.5" data-size="xs">
+                                    </p>
+                                </div>
+
+                                <div class="col-sm-4 "></div>
+
+                                <div class="col-sm-4">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-group">
+                                <label class="control-label"></label>
+                               </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           </div>
+      </section>
+
+
+@section scripts{
+    
+    <script>
+    $(document).on('ready', function () {
+        $('#input-1').rating({ min: 0, max: 5, step: 0.1, stars: 5 });
+    });
+</script>
+    }

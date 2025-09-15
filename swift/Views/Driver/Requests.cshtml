@@ -1,0 +1,358 @@
+﻿@model swift.Models.RequestViewModel
+@{
+    ViewBag.Title = "Requests";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<style>
+    #map {
+        height: 380px;
+    }
+
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    #description {
+        font-family: Roboto;
+        font-size: 15px;
+        font-weight: 300;
+    }
+
+
+    #infowindow-content {
+        display: none;
+    }
+
+    #map #infowindow-content {
+        display: inline;
+    }
+
+
+
+    #pac-container {
+        padding-bottom: 12px;
+        margin-right: 12px;
+    }
+
+    .pac-controls {
+        display: inline-block;
+        padding: 5px 11px;
+    }
+
+        .pac-controls label {
+            font-family: Roboto;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+    #pac-input {
+        background-color: #fff;
+        font-family: Roboto;
+        font-size: 15px;
+        font-weight: 300;
+        margin-left: 12px;
+        padding: 0 11px 0 13px;
+        text-overflow: ellipsis;
+        width: 400px;
+    }
+
+        #pac-input:focus {
+            border-color: #4d90fe;
+        }
+
+    #title {
+        color: #fff;
+        background-color: #4d90fe;
+        font-size: 25px;
+        font-weight: 500;
+        padding: 6px 12px;
+    }
+
+    .row.vdivide [class*='col-']:not(:last-child):after {
+        background: #e0e0e0;
+        width: 1px;
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        min-height: 70px;
+    }
+</style>
+
+
+
+<section class="content-header">
+    <h1>
+        Welcome
+        <small>Swift Cargo App - Customer Dashboard</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Total Requests</a></li>
+    </ol>
+</section>
+<section class="content container-fluid">
+@using (Html.BeginForm("Requests", "Driver", FormMethod.Post, new { @role = "form", id = "form1" }))
+                                {
+    <div class="row container-fluid">
+
+        <div class="col-md-12 ">
+
+            <div class="box box-warning">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col-md-8">
+                            <div class="box-header">
+                                <i class="fa fa-road"></i>
+                                <h3 class="box-title">Distance</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="map"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="box-header">
+                                <i class="fa fa-bell"></i>
+                                <h3 class="box-title">Requests</h3>
+                            </div>
+                            <div class="box-body" style="height:460px;overflow-y:auto;overflow-x:hidden;">
+                                @foreach (var item in Model.ordersList)
+                                {
+                                    <div class="post clearfix">
+                                        <div class="form-group margin-bottom-none">
+                                            <span class="description">@item.Date_Of_Booking</span>
+                                            <div class="col-sm-8">
+                                                <ul class="products-list product-list-in-box">
+                                                    <li class="item">
+                                                        <div class="product-img">
+                                                            <img src="@item.vehIcon" alt="Product Image">
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <a href="javascript:void(0)" class="product-title">
+                                                                @item.CargoType
+                                                            </a>
+                                                            <span class="product-description">
+                                                                @item.description
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <a class="btn btn-danger pull-right btn-block btn-sm btn-view">View</a>
+                                                <input type="hidden" value="@item.Booking_Id" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                }
+                                <input type="hidden" id="sel_request" value="" />
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                </div>
+
+
+
+                <div class="box box-warning">
+                    <div class="box-body">
+                        <div class="row container-fluid">
+                            <div class="col-lg-12">
+                                <div class="box box-default">
+
+                                    <div class="col-md-6">
+                                        <div class="box-body box-profile">
+                                            <img class="profile-user-img img-responsive img-circle" src="~/images/avatar5.png" alt="User profile picture">
+                                            <h3 class="profile-username text-center"><span id="custname"></span></h3>
+                                            <ul class="list-group list-group-unbordered">
+                                                <li class="list-group-item">
+                                                    <b>Phone Number</b> <a class="pull-right"><span id="custcontact"></span></a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b>Email</b> <a class="pull-right"><span id="custemail"></span></a>
+                                                </li>
+                                            </ul>
+                                            <h3 class="profile-username text-center">Recieving Person Details</h3>
+                                            <ul class="list-group list-group-unbordered">
+                                                <li class="list-group-item">
+                                                    <b>Name</b> <a class="pull-right"><span id="recname"></span></a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b>Phone Number</b> <a class="pull-right"><span id="reccontact"></span></a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b>Address</b> <a class="pull-right"><span id="recaddress"></span></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <!-- /.box-body -->
+
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="box-header with-border">
+                                            <h3 class="box-title">Cargo Details</h3>
+                                        </div>
+                                        <!-- /.box-header -->
+                                        <div class="box-body">
+                                            <strong><i class="fa fa-shopping-cart margin-r-5"></i> <span id="cargotype"></span></strong>
+                                            <p class="text-muted">
+                                                <span id="cargodesc"></span>
+                                            </p>
+                                            <hr>
+                                            <strong><i class="fa fa-map-marker margin-r-5"></i> Source Location</strong>
+                                            <p class="text-muted"><span id="srcaddress"></span></p>
+                                            <hr>
+                                            <strong><i class="fa fa-map-marker margin-r-5"></i> Destination Location</strong>
+                                            <p class="text-muted"><span id="descaddress"></span></p>
+                                            <hr>
+                                            <strong><i class="fa  fa-automobile margin-r-5"></i>Vehicle Type </strong>
+                                            <p><span id="vehtype"></span></p>
+                                            <hr>
+                                            <strong><i class="fa fa-road margin-r-5"></i>Estimated Distance</strong>
+                                            <p><span id="estdistance"></span></p>
+                                        </div>
+                                        <!-- /.box-body -->
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-footer">
+                        <div class="row container-fluid">
+                            <div class="col-lg-12">
+                                <a href="#" id="btn_accept" class="btn btn-primary btn-block"><b>Accept Request</b></a>
+                                <input type="hidden" id="selectedRequest" name="selectedRequest" value="" />
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+           
+          
+            </div>
+
+
+       
+    </div>
+}
+</section>
+
+@section scripts
+{
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBp3r7sXM-MVEv0PDTuNVfX_frw0zL9BGY&libraries=places&callback=initMap" async defer></script>
+
+
+<script>
+
+    var temp_lat = '';
+    var temp_lng = '';
+    var directionsService;
+    var map;
+    var directionsDisplay;
+    var directionsService;
+    function initMap() {
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: { lat: 31.5546, lng: 74.3572 },
+            zoom: 13
+
+        });
+        this.directionsService = new google.maps.DirectionsService;
+        this.directionsDisplay = new google.maps.DirectionsRenderer;
+        directionsDisplay = this.directionsDisplay;
+        directionsService = this.directionsService;
+        
+    }
+    function Direction(map,srcLocation,destLocation) {
+
+        
+
+
+        this.map = map;
+        this.originPlaceId = null;
+        this.destinationPlaceId = null;
+        this.travelMode = 'DRIVING';
+        
+        var modeSelector = document.getElementById('DRIVING');
+        
+        
+        directionsDisplay.setMap(map);
+        
+       
+        directionsService.route({
+            origin: new google.maps.LatLng(srcLocation.split(',')[0] , srcLocation.split(',')[1]),
+            destination: new google.maps.LatLng(destLocation.split(',')[0] , destLocation.split(',')[1]),
+            provideRouteAlternatives:true,
+            travelMode: 'DRIVING'
+        }, function(response, status) {
+            if (status === 'OK') {
+                directionsDisplay.setDirections(response);
+            } else {
+                window.alert('Directions request failed due to ' + status);
+            }
+        });
+        
+
+    }
+
+    $('#btn_accept').click(function(e){
+        var id = $(this).next().val();
+        $('#form1').submit();
+        e.preventDefault();
+    });
+    $('.btn-view').click(function (e) {
+        var id = $(this).next().val();
+        $('#selectedRequest').val(id);
+        var dataList =  @Html.Raw(Json.Encode(Model.ordersList));
+        $.each(dataList, function(index){
+            if(dataList[index].Booking_Id==id)
+            {
+                $('#custname').text(dataList[index].CustomerName);
+                $('#custcontact').text(dataList[index].CustomerContact);
+                $('#custemail').text(dataList[index].CustomerEmail);
+
+                $('#recname').text(dataList[index].ReceiverName);
+                $('#recaddress').text(dataList[index].ReceiverAddress);
+                $('#reccontact').text(dataList[index].ReceiverNumber);
+
+                $('#cargotype').text(dataList[index].CargoType);
+                $('#cargodesc').text(dataList[index].description);
+
+                $('#srcaddress').text(dataList[index].srcAddress);
+                $('#descaddress').text(dataList[index].destAddress);
+                $('#vehtype').text(dataList[index].VehicleType);
+                $('#estdistance').text(dataList[index].estDistance);
+
+                new Direction(map,dataList[index].srcLocation,dataList[index].destLocation);
+            }
+        });
+        e.preventDefault();
+    });
+</script>
+
+
+
+
+
+
+
+}

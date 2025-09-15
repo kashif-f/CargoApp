@@ -1,0 +1,243 @@
+﻿@model swift.Models.ContactViewModel
+@{
+    ViewBag.Title = "Contact";
+}
+
+@section styling
+{
+    <style>
+        Layout.cshtml html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        .wrapper {
+            min-height: 100%;
+            position: relative;
+        }
+
+        .header {
+            padding: 10px;
+        }
+
+        .content {
+            padding-bottom: 100px; /* Height of the footer element */
+        }
+
+
+        .footer {
+            width: 100%;
+            height: 100px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .copyright {
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+    </style>
+}
+
+
+<div class="row">
+    <div class="col-sm-1"></div>
+    <div class="col-sm-10">
+        <div class="col-sm-6 blog-post">
+            <br /> <br /> <br /><br />
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h2>CONTACT US!</h2>
+                    <span class="text-justify">
+                        Feel free to contact us!<br />
+                        We will contact you back as soon as possible :)
+                    </span>
+                </div>
+                <div class="panel-body">
+                    <!-----------CONTACT FORM-------->
+                    @using (Html.BeginForm("Contact", "Home", FormMethod.Post, new { @role = "form" , id = "form1" }))
+                    {
+                        @Html.ValidationSummary(true);
+                        <ul class="list-unstyled contact-list">
+                            <li>
+                                <div class="form-group">
+                                    @Html.TextBoxFor(e => e.UserName , new { maxlength = 15, @class = "form-control focus", @placeholder = "Name" })
+                                    @Html.ValidationMessageFor(e => e.UserName, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                </div>
+                            </li>
+                            <li>
+                                <div class="form-group">
+                                    @Html.TextBoxFor(e => e.Email, new { @class = "form-control email", @placeholder = "EMAIL" })
+                                    @Html.ValidationMessageFor(e => e.Email, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                </div>
+                            </li>
+                            <li>
+                                <div class="form-group">
+                                    @Html.TextBoxFor(e => e.Phone, new { @class = "form-control cell", @placeholder = "Enter Phone #" })
+                                </div>
+                            </li>
+                            <li>
+                                <div class="form-group">
+                                    @Html.TextBoxFor(e => e.Subject, new { @class = "form-control", @placeholder = "Enter Subject" })
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="form-group">
+                            @Html.TextAreaFor(e => e.Message, new { @rows = 5, @class = "form-control", @placeholder = "Enter Your Message" })
+                            @Html.ValidationMessageFor(e => e.Message, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                        </div>
+                        <div class="form-group">
+                            <button class="btn btn-warning btn-block" id="btn_submit">Submit</button>
+                            <br />
+                            @if (@ViewBag.success != "0")
+                            {
+                                if (@ViewBag.success == "1")
+                                {
+                                    <div class="alert alert-info" id="succesMessage">
+                                        <p>Account Created Successfully</p>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+
+            <!--------------END CONTACT FORM------>
+        </div>
+        <div class="col-sm-1"></div>
+        <div class="col-sm-5 blog-post">
+            <br /><br /><br /> <br /> <br />
+            <!--------------maps---------->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3399.3714864278495!2d74.30243671465351!3d31.56885928135369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39191caf5c8aed8b%3A0x398a1e1e739cb367!2sGCU+Girls+Hostel!5e0!3m2!1sen!2s!4v1503433721013" width="400" height="340" frameborder="0" style="border:0" ></iframe>
+            <!-------------end maps-------->
+            <div class="footer-middle wow bouncein animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+
+                <br />
+                <div class="form-group">
+                    <p> <span class="fa fa-map-marker fa-2x"></span> &nbsp; Room # 30, GCU Girls Hostel Lahore, Pakistan..</p>
+                </div>
+                <div class="form-group">
+                    <p> <span class="fa fa-phone fa-2x"></span> &nbsp; 0334-7759465  </p>
+                </div>
+                <div class="form-group">
+                    <i class="fa fa-envelope fa-2x"></i> &nbsp; info@gmail.com
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-1"></div>
+</div>
+
+<div class="footer">
+    <!-- container -->
+    <div class="container">
+        <div class="copyright">
+            <!-- container -->
+            <div class="container">
+                <div class="copyright-left wow fadeInLeft animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                    <p>© 2017 swift Design</p>
+                </div>
+                <div class="copyright-right wow fadeInRight animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                    <ul>
+                        <li><a href="#" class="twitter"> </a></li>
+                        <li><a href="#" class="twitter facebook"> </a></li>
+                        <li><a href="#" class="twitter chrome"> </a></li>
+                        <li><a href="#" class="twitter pinterest"> </a></li>
+                        <li><a href="#" class="twitter linkedin"> </a></li>
+                        <li><a href="#" class="twitter dribbble"> </a></li>
+                    </ul>
+                </div>
+                <div class="clearfix"> </div>
+
+            </div>
+            <!-- //container -->
+        </div>
+
+
+    </div>
+    <!-- //container -->
+    <div>
+        <br /><br />
+    </div>
+</div>
+
+
+@section scripts
+{
+
+<script src="~/Scripts/input-mask/inputmask.js"></script>
+<script src="~/Scripts/input-mask/jquery.inputmask.js"></script>
+<script src="~/Scripts/input-mask/inputmask.extensions.js"></script>
+
+    <script type="application/x-javascript">
+
+        addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false);
+        function hideURLbar(){ window.scrollTo(0,1); }
+    </script>
+    <script>
+        new WOW().init();
+    </script>
+    <!--start-smoth-scrolling-->
+
+
+
+   <script type="text/javascript">
+       jQuery(document).ready(function ($) {
+
+           var err = false;
+           $("#btn_submit").click(function (e) {
+               e.preventDefault();
+               $("#form1").submit();
+           });
+
+
+
+        $('.cell').inputmask("0999-9999999",{"placeholder":"0___-_______"});
+        $('.email').inputmask({
+
+            mask: "*{1,20}[.*{1,20}][.*{1,20}][.*{1,20}]@@*{1,20}[.*{2,6}][.*{1,2}]",
+
+            greedy: false,
+
+            onBeforePaste: function (pastedValue, opts) {
+
+                pastedValue = pastedValue.toLowerCase();
+
+                return pastedValue.replace("mailto:", "");
+
+            },
+
+            definitions: {
+
+                '*': {
+
+                    validator: "[0-9A-Za-z!#$%&'*+/=?^_`{|}~\-]",
+
+                    cardinality: 1,
+
+                    casing: "lower"
+
+                }
+
+            }
+
+        });
+				$(".scroll").click(function(event){
+					event.preventDefault();
+					$('html,body').animate({scrollTop:$(this.hash).offset().top},900);
+				});
+			});
+		</script>
+
+}

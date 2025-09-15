@@ -1,0 +1,315 @@
+﻿@{
+    ViewBag.Title = "DriverLogin";
+}
+
+@section styling{
+    <link href="~/Content/datepicker3.css" rel="stylesheet" />
+<style>
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width:100%;
+        
+    }
+
+    .wrapper {
+        min-height: 100%;
+        position: relative;
+    }
+
+    .header {
+        padding: 10px;
+    }
+
+    .content {
+        background: #fff;
+        background-image: url(../images/cargo.jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .footer {
+        width: 100%;
+        height: 50px;
+        bottom: 0;
+        left: 0;
+        padding:0px;
+    }
+
+    .copyright {
+        width: 100%;
+        bottom: 0;
+        left: 0;
+    }
+
+    .text-white {
+        color: #fff;
+    }
+
+    .text-orange {
+        color: orange;
+    }
+</style>
+
+}
+
+
+
+
+
+<div class="content">
+
+    <div class=" row container-fluid">
+
+        <div class="col-lg-1"></div>
+        <div class="col-lg-4">
+            <br /> <br />
+            <h1 style="color:black">Sign up to drive!</h1>
+            <h4 style="color:#CC0000"> Swift needs investors like you!</h4>
+            <p style="color:black">
+                Drive with Swift and earn great money as an independent contractor.
+                Get paid monthly just for helping our community.
+                Be your own boss and get paid in fares for driving on your own schedule.
+            </p>
+        </div>
+        <div class="col-lg-3"></div>
+        <div class="col-lg-3">
+            <div class="row">
+                <br /><br /><br />
+            </div>
+
+            <div class="panel panel-warning" style="background-color:#212121">
+                <div class="panel-heading clearfix">
+                    <div class="col-sm-1"></div>
+                    <div class="col-sm-10">
+                        <h1 class="panel-title">Create a New Account</h1>
+                    </div>
+                    <div class="col-sm-1"></div>
+                </div>
+                <div class="panel-body">
+
+                    <div class="row container-fluid">
+                        <!-----------CONTACT FORM-------->
+                        @using (Html.BeginForm("DriverLogin", "Home", FormMethod.Post, new { @role = "form" , id = "form1" }))
+                    {
+                            @Html.ValidationSummary(true);
+                            <ul class="list-unstyled contact-list">
+                                <li>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <input type="text" name="fname" class="form-control form-control-white" placeholder="First NAME">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <input type="text" name="lname" class="form-control form-control-white" placeholder="Last NAME">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" name="email" class="form-control form-control-white email" placeholder="EMAIL">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" name="city" class="form-control form-control-white" placeholder="CITY">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" name="paddress" class="form-control form-control-white" placeholder="PERMANENT ADDRESS">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" name="phone" class="form-control form-control-white cell" placeholder="PHONE#">
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" name="date" class="form-control form-control-white date" placeholder="DATE">
+                                        </div>
+                                    </div>
+                                </li>
+                                
+
+                                <li>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" name="cnic" class="form-control form-control-white cnic" placeholder="CNIC#">
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <input type="text" name="pwd" class="form-control form-control-white" placeholder="Password">
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <p class="text-white">Already have an account? <a href="login.html" class="text-orange">login!</a></p>
+                                <li />
+                            </ul>
+
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <a href="#" id="btn_submit" class="btn btn-block btn-warning">Submit</a>
+                                    @if (@ViewBag.success != "0")
+                                    {
+                                        if (@ViewBag.success == "2")
+                                        {
+                                            <div class="alert alert-danger" id="errMessage">
+                                                <p>Account with CNIC or email already exists.</p>
+                                            </div>
+                                        }
+                                        else if (@ViewBag.success == "1")
+                                        {
+                                            <div class="alert alert-info" id="succesMessage">
+                                                <p>Account Created Successfully</p>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+
+                                    }
+                                </div>
+                            </div>
+                        }
+
+
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="col-lg-1"></div>
+    </div>
+</div>
+
+
+<!--------------------------------------------------------------------------------------->
+<div class="footer">
+
+    <div class="copyright">
+        <!-- container -->
+        <div class="container">
+            <div class="copyright-left wow fadeInLeft animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                <p>© 2017 swift Design</p>
+            </div>
+            <div class="copyright-right wow fadeInRight animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                <ul>
+                    <li><a href="#" class="twitter"> </a></li>
+                    <li><a href="#" class="twitter facebook"> </a></li>
+                    <li><a href="#" class="twitter chrome"> </a></li>
+                    <li><a href="#" class="twitter pinterest"> </a></li>
+                    <li><a href="#" class="twitter linkedin"> </a></li>
+                    <li><a href="#" class="twitter dribbble"> </a></li>
+                </ul>
+            </div>
+            <div class="clearfix"> </div>
+
+        </div>
+        <!-- //container -->
+    </div>
+
+
+
+    <!-- //container -->
+</div>
+
+
+
+
+
+@section scripts{
+
+
+    <script src="~/Scripts/input-mask/inputmask.js"></script>
+    <script src="~/Scripts/input-mask/jquery.inputmask.js"></script>
+    <script src="~/Scripts/input-mask/inputmask.extensions.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.js"></script>
+
+    <script type="text/javascript">
+        jQuery(document).ready(function ($) {
+            if(@ViewBag.success == "1")
+            {
+                $(':input').val('');
+            }
+
+            $("#btn_submit").click(function (e) {
+                e.preventDefault();
+                $("#form1").submit()
+            });
+
+            $('.email').inputmask({
+
+                mask: "*{1,20}[.*{1,20}][.*{1,20}][.*{1,20}]@@*{1,20}[.*{2,6}][.*{1,2}]",
+
+                greedy: false,
+
+                onBeforePaste: function (pastedValue, opts) {
+
+                    pastedValue = pastedValue.toLowerCase();
+
+                    return pastedValue.replace("mailto:", "");
+
+                },
+
+                definitions: {
+
+                    '*': {
+
+                        validator: "[0-9A-Za-z!#$%&'*+/=?^_`{|}~\-]",
+
+                        cardinality: 1,
+
+                        casing: "lower"
+
+                    }
+
+                }
+
+            });
+
+
+            $('.cell').inputmask("0999-9999999", { "placeholder": "0___-_______" });
+            $('.cnic').inputmask("99999-9999999-9", { "placeholder": "____-_______-_" });
+
+            $('.date').datepicker({
+                startDate: '-70y',
+                endDate: '-18y'
+            });
+        });
+
+       
+
+
+    </script>
+
+
+}

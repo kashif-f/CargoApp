@@ -1,0 +1,134 @@
+﻿@model IEnumerable<swift.Models.Driver>
+    @{
+        ViewBag.Title = "TotalDriver";
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    }
+
+    @section styling
+{
+        <link href="~/Content/dataTables.bootstrap.css" rel="stylesheet" />
+    }
+
+    <section class="content-header">
+        <h1>
+            Total Drivers
+            <small>Swift Cargo App - Dashboard</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-dashboard"></i> Drivers</a></li>
+        </ol>
+    </section>
+
+
+    <section class="content container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-warning">
+                    <div class="box-header">
+                        <h2 class="box-title">Total Customer</h2>
+                    </div>
+                    <div class="box-body">
+                        <table class="table table-bordered table-responsive grid">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        First_Name
+                                    </th>
+                                    <th>
+                                        Last_Name
+                                    </th>
+                                    <th>
+                                        CNIC
+                                    </th>
+
+                                    <th>
+                                        Date_Of_Birth
+                                    </th>
+
+                                    <th>
+                                        Address
+                                    </th>
+                                    <th>
+                                        Email
+                                    </th>
+                                    <th>
+                                        Phone_Number
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Driver_First_Name)
+                                        </td>
+                                        <td class="email">
+                                            @Html.DisplayFor(modelItem => item.Driver_Last_Name)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Driver_CNIC)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Date_Of_Birth)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Driver_permanent_address)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Email)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Phone_Number)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.License)
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="remarksModal" class="modal fade" style="" role="dialog">
+        <div class="modal-dialog modal-primary">
+            <!-- Modal content-->
+            <div class="modal-content">
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    @section scripts
+{
+        <script src="~/Scripts/datatables/jquery.dataTables.js"></script>
+        <script src="~/Scripts/datatables/dataTables.bootstrap.js"></script>
+        <script>
+            $(document).ready(function () {
+                $('.grid').dataTable();
+                $('#btn_reply').click(function (e) {
+                    $("#form1").submit();
+                    e.preventDefault();
+                });
+                $('.btn-remarks').click(function (e) {
+                    $("#remarksModal").modal('show');
+                    var id = $(this).next().val();
+                    var email = $(this).closest("tr").find(".email").text().trim();
+                    $("#replyID").val(id);
+                    $("#replyEmail").val(email);
+                    e.preventDefault();
+                });
+            });
+        </script>
+    }

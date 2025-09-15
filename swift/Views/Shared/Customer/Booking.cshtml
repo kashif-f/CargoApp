@@ -1,0 +1,184 @@
+﻿
+@model swift.Models.BookingViewModel
+@{
+    ViewBag.Title = "Booking - Customer";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<section class="content-header">
+    <h1>
+        Welcome
+        <small>Swift Cargo App - Customer Dashboard</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+    </ol>
+</section>
+
+@using (Html.BeginForm("Booking", "Customer", FormMethod.Post, new { @role = "form", id = "form1" }))
+{ 
+    <section class="content container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="box box-warning">
+                    <div class="box-header">
+                        <h1 class="box-title">Source</h1>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div id="SourceMap" style="height:300px;"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label class="control-label">Location</label>
+                                    @Html.TextBoxFor(x => x.srcAddress, new { @placeholder = "Select Location From Map", @class = "form-control", @readonly = "readonly" })
+                                    @Html.HiddenFor(x=>x.srcLocation)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="box box-warning">
+                    <div class="box-header">
+                        <h1 class="box-title">Destination</h1>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div id="DestinationMap" style="height:300px;"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <label class="control-label">Location</label>
+                                    @Html.TextBoxFor(x => x.destAddress, new { @placeholder = "Select Location From Map", @class = "form-control",@readonly="readonly" })
+                                    @Html.HiddenFor(x => x.destLocation)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="box box-success">
+                    <div class="box-header">
+                        <h1 class="box-title">Cargo Details</h1>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <ul class="list-unstyled">
+                                    <li class="form-group">
+                                        <label class="control-label">Cargo Type</label>
+                                        @Html.DropDownListFor(x => x.SelectedType, Model.CargoType, "Select Cargo Type", new {@class="form-control" })
+                                    </li>
+                                    <li class="form-group">
+                                        <label class="control-label">Cargo Weight</label>
+                                        @Html.TextBoxFor(x => x.weight, new { @class="form-control"})
+                                    </li>
+                                    <li class="form-group">
+                                        <label class="control-label">Cargo Description</label>
+                                        @Html.TextAreaFor(x => x.description, new { @class = "form-control", @rows = 1,@placeholder="Enter Description of Cargo" })
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="box box-success">
+                    <div class="box-header">
+                        <h1 class="box-title">Fare Details</h1>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <ul class="list-unstyled">
+                                    <li class="form-group">
+                                        <label class="control-label">Estimated Fare</label>
+                                        <input type="text" name="estFare" id="estFare" class="form-control" readonly="readonly" value=" " />
+                                    </li>
+                                    <li class="form-group">
+                                        <label class="control-label">Estimated Time of Travel</label>
+                                        <input type="text" name="estTime" id="estTime" class="form-control" readonly="readonly" value=" " />
+                                    </li>
+                                    <li class="form-group">
+                                        <label class="control-label">Estimated Distance</label>
+                                        <input type="text" name="estDist" id="estDist" class="form-control" readonly="readonly" value=" " />
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+       
+            <div class="col-lg-12">
+                <div class="box box-primary">
+                    <div class="box-header">
+                        <h1 class="box-title">Fare Details</h1>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <ul class="list-unstyled">
+                                    <li>
+                                        <div class="col-sm-12">
+                                            <div class="row">
+                                                <p class="text-left"><b>Select your desired vehicle:</b></p>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="gallery">
+                                                    <a target="_blank" href="#">
+                                                        <img class="img-circle img-responsive text-center" src="~/images/rickshaw.jpg">
+                                                    </a>
+                                                    <div><br /> <p class="text-center">10-20kg</p></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="gallery">
+                                                    <a target="_blank" href="#">
+                                                        <img class="img-circle img-responsive text-center" src="~/images/car.jpg">
+                                                    </a>
+                                                    <div> <br /><p class="text-center">20-50kg</p></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="gallery">
+                                                    <a target="_blank" href="#">
+                                                        <img class="img-circle img-responsive text-center" src="~/images/wagon.png">
+                                                    </a>
+                                                    <div><br /><p class="text-center">50-80kg</p></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <div class="gallery">
+                                                    <a target="_blank" href="#">
+                                                        <img class="img-circle img-responsive text-center" src="~/images/truck.jpg">
+                                                    </a>
+                                                    <div><br /> <p class="text-center">More than 80kg</p></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+         </div>
+    </section>
+}
+

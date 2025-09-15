@@ -1,0 +1,128 @@
+﻿
+ @model IEnumerable<swift.Models.Order>
+     @{
+        ViewBag.Title = "TotalOrders";
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    }
+
+    @section styling
+{
+        <link href="~/Content/dataTables.bootstrap.css" rel="stylesheet" />
+    }
+
+    <section class="content-header">
+        <h1>
+            Orders
+            <small>Swift Cargo App - Dashboard</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-dashboard"></i> Total Orders</a></li>
+        </ol>
+    </section>
+
+
+    <section class="content container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-warning">
+                    <div class="box-header">
+                        <h2 class="box-title">Order Lists</h2>
+                    </div>
+                    <div class="box-body">
+                        <table class="table table-bordered table-responsive grid">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Id
+                                    </th>
+                                    <th>
+                                        Cargo Details
+                                    </th>
+                                    <th>
+                                        Date
+                                    </th>
+                                    <th>
+                                        Reciever
+                                    </th>
+                                    <th>
+                                        Source address
+                                    </th>
+                                    <th>
+                                        Destination address
+                                    </th>
+                                    <th>
+                                        Estimated Distance
+                                    </th>
+                                    <th>
+                                        Estimated fare
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Booking_Id)
+                                        </td>
+                                        <td class="email">
+                                            @Html.DisplayFor(modelItem => item.Cargo_details)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Date_Of_Booking)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Receiver_Name)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Source_Address)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Destination_Address)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Estimated_Distance)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Estimated_Fare)
+                                        </td>
+
+                                    </tr>
+                                }
+                            </tbody>
+
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    @section scripts
+{
+        <script src="~/Scripts/datatables/jquery.dataTables.js"></script>
+        <script src="~/Scripts/datatables/dataTables.bootstrap.js"></script>
+        <script>
+            $(document).ready(function () {
+                $('.grid').dataTable();
+                $('#btn_reply').click(function (e) {
+                    $("#form1").submit();
+                    e.preventDefault();
+                });
+                $('.btn-remarks').click(function (e) {
+                    $("#remarksModal").modal('show');
+                    var id = $(this).next().val();
+                    var email = $(this).closest("tr").find(".email").text().trim();
+                    $("#replyID").val(id);
+                    $("#replyEmail").val(email);
+                    e.preventDefault();
+                });
+            });
+        </script>
+    }

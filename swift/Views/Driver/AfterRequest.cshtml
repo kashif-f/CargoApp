@@ -1,0 +1,364 @@
+﻿@model swift.Models.AfterRequestViewModel
+@{
+    ViewBag.Title = "AfterRequest";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@section styling
+{
+    <link href="~/Content/orange.css" rel="stylesheet" />
+    <style>
+        #map {
+            height: 380px;
+        }
+    </style>
+
+}
+
+<section class="content-header">
+    <h1>
+        Welcome
+        <small>Swift Cargo App - Customer Dashboard</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+    </ol>
+</section>
+
+
+
+
+
+<section class="content container-fluid">
+    <div class="row container-fluid">
+
+        <div class="col-md-12 ">
+
+            <div class="box box-warning">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="col-md-6">
+                            <div class="box-header">
+                                <i class="fa fa-road"></i>
+                                <h3 class="box-title">Route</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="map"></div>
+
+                                    </div>
+                                    <input type="hidden" name="srcLocation" value="@Model.srcLocation" />
+                                    <input type="hidden" name="destLocation" value="@Model.destLocation" />
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="box-header">
+                                <i class="fa fa-bell"></i>
+                                <h3 class="box-title">Request Details</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="box-body box-profile">
+                                    <img class="profile-user-img img-responsive img-circle" src="~/images/avatar5.png" alt="User profile picture">
+                                    <h3 class="profile-username text-center"><span id="custname">@Model.CustomerName</span></h3>
+                                    <ul class="list-group list-group-unbordered">
+                                        <li class="list-group-item">
+                                            <b>Phone Number</b> <a class="pull-right"><span id="custcontact">@Model.CustomerContact</span></a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Email</b> <a class="pull-right"><span id="custemail">@Model.CustomerEmail</span></a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Cargo Type</b> <a class="pull-right"><span id="custemail">@Model.CargoType</span></a>
+                                        </li>
+                                    </ul>
+                                    <h3 class="profile-username text-center">Recieving Person Details</h3>
+                                    <ul class="list-group list-group-unbordered">
+                                        <li class="list-group-item">
+                                            <b>Name</b> <a class="pull-right"><span id="recname">@Model.ReceiverName</span></a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Phone Number</b> <a class="pull-right"><span id="reccontact">@Model.ReceiverNumber</span></a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Address</b> <a class="pull-right"><span id="recaddress">@Model.ReceiverAddress</span></a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <!-- /.box-body -->
+                                <div class="box-footer">
+                                    '
+                                    <ul class="list-inline">
+                                        @if(Model.BookingStatus==2)
+                                        {
+                                        <li class="form-group">
+                                            @using (Html.BeginForm("arriveRequest", "Driver", FormMethod.Post, new { @role = "form", id = "form4" }))
+                                            {
+                                                <input type="hidden" value="@Model.Booking_Id" name="id" />
+                                                <input type="submit" class="btn btn-primary btn-sm" value="Arrived" />
+                                            }
+                                        </li>
+
+                                        }
+                                        else if(Model.BookingStatus==4)
+                                        {
+                                        <li class="form-group">
+                                            @using (Html.BeginForm("startRequest", "Driver", FormMethod.Post, new { @role = "form", id = "form3" }))
+                                            {
+                                                <input type="hidden" value="@Model.Booking_Id" name="id" />
+                                                <input type="submit" class="btn btn-success btn-sm" value="Start Ride" />
+                                            }
+                                        </li>
+
+                                        }
+                                        else if(Model.BookingStatus==5)
+                                        {
+                                        <li class="form-group">
+                                            <a href="#" id="rideEnd" class="btn btn-danger btn-sm">End Ride</a>
+                                        </li>
+
+                                        }
+                                                <li class="form-group">
+                                                    @using (Html.BeginForm("cancelRequest", "Driver", FormMethod.Post, new { @role = "form", id = "form2" }))
+                                                    {
+                                                        <input type="hidden" value="@Model.Booking_Id" name="id" />
+                                                        <input type="submit" class="btn btn-warning btn-sm" value="Cancel Ride" />
+                                                    }
+                                            </li>
+                                                
+                                                
+                                        </ul>
+                                           
+
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+<div id="loading" class="modal fade" style="" role="dialog">
+    <div class="modal-dialog modal-primary">
+        <!-- Modal content-->
+        <div class="modal-content">
+@using (Html.BeginForm("endRequest", "Driver", FormMethod.Post, new { @role = "form", id = "form1" }))
+                {
+            <div class="modal-header">
+                <h4 class="modal-title">Ride Completed</h4>
+            </div>
+            <div class="modal-body" id="modal">
+                    <input type="hidden" value="@Model.Booking_Id" id="bid" name="id" />
+                <ul class="list-unstyled">
+                    <li class="form-group">
+                        <label>Total Distance : </label>
+                        <input type="text" readonly name="dist" value="@Model.estDistance" class="form-control" />
+                    </li>
+                    <li class="form-group">
+                        <label>Total Fare : </label>
+                        <input type="text" readonly name="fare" value="@Model.estFare" class="form-control" />
+                    </li>
+                    <li class="form-group">
+                        <label>Receiving Person : </label>
+                        <input type="text" readonly name="receiver" value="@Model.ReceiverName" class="form-control" />
+                    </li>
+                    <li class="form-group">
+                        <label>Security Code : </label>
+                        <input type="text" name="code" id="code" value="" class="form-control" />
+                    </li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <div class="row">
+                    <div class="alert alert-danger" id="error">Error: Invalid security code.Please provide the correct security code to end ride.</div>
+                </div>
+                <a href="#" id="rideFinish" class="btn btn-danger btn-block">End Ride</a>
+            </div>
+}
+        </div>
+    </div>
+</div>
+        @section scripts
+{
+            <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBp3r7sXM-MVEv0PDTuNVfX_frw0zL9BGY&libraries=places&callback=initMap" async defer></script>
+
+
+            <script>
+                
+                    var temp_lat = '';
+                    var temp_lng = '';
+                    var directionsService;
+                    var map;
+                    var directionsDisplay;
+                    var directionsService;
+                    function initMap() {
+                        map = new google.maps.Map(document.getElementById('map'), {
+                            center: { lat: 31.5546, lng: 74.3572 },
+                            zoom: 13
+
+                        });
+                        this.directionsService = new google.maps.DirectionsService;
+                        this.directionsDisplay = new google.maps.DirectionsRenderer;
+                        directionsDisplay = this.directionsDisplay;
+                        directionsService = this.directionsService;
+                        updateLocation(navigator);
+                        setInterval(function () {
+                            updateLocation(navigator);
+                        },10000);//in millisecs 1000 = 1 sec
+
+                        function handleLocationError(browserHasGeolocation, infoWindow, pos) {
+                            infoWindow.setPosition(pos);
+                            infoWindow.setContent(browserHasGeolocation ?
+                                                  'Error: The Geolocation service failed.' :
+                                                  'Error: Your browser doesn\'t support geolocation.');
+
+
+
+                        }
+                    }
+                    function updateLocation(navigator)
+                    {
+                        if (navigator.geolocation) {
+                            navigator.geolocation.getCurrentPosition(function(position) {
+                                var pos = {
+                                    lat: position.coords.latitude,
+                                    lng: position.coords.longitude
+                                };
+                                if(@Model.BookingStatus==2)
+                                {
+                                    var lat2 =@Model.srcLocation.Split(',')[0];
+                                    var lng2 = @Model.srcLocation.Split(',')[1];
+                                }
+                                else
+                                {
+                                    var lat2 =@Model.destLocation.Split(',')[0];
+                                    var lng2 = @Model.destLocation.Split(',')[1];
+                                }
+
+                                var dest = {
+                                    lat: lat2,
+                                    lng: lng2
+                                };
+                                $.ajax({
+
+                                    url: '/Driver/UpdateLocation',
+                                    type: 'POST',
+                                    async: false,
+                                    dataType: 'text',
+                                    data: {
+                                        lats: JSON.stringify(pos.lat),lngs: JSON.stringify(pos.lng) , Booking: JSON.stringify(@Model.Booking_Id)
+                                    },
+                                    success: function(data) {
+                                        // your data could be a View or Json or what ever you returned in your action method
+                                        // parse your data here
+                                        if(data=="success")
+                                        {
+                                            console.log('location was updated');
+                                        }
+                                        else
+                                        {
+                                            console.log('There was some error in updating location.');
+                                        }
+                                    }
+                                });
+                                Direction(map,pos,dest);
+                            }, function() {
+                                handleLocationError(true, infoWindow, map.getCenter());
+                            });
+                        } else {
+                            // Browser doesn't support Geolocation
+                            handleLocationError(false, infoWindow, map.getCenter());
+                        }
+                    }
+                    function Direction(map, srcLocation, destLocation) {
+
+
+
+
+                        this.map = map;
+                        this.originPlaceId = null;
+                        this.destinationPlaceId = null;
+                        this.travelMode = 'DRIVING';
+
+                        var modeSelector = document.getElementById('DRIVING');
+
+
+                        directionsDisplay.setMap(map);
+
+
+                        directionsService.route({
+                            origin: srcLocation,
+                            destination: destLocation,
+                            provideRouteAlternatives: true,
+                            travelMode: 'DRIVING'
+                        }, function (response, status) {
+                            if (status === 'OK') {
+                                directionsDisplay.setDirections(response);
+                            } else {
+                                window.alert('Directions request failed due to ' + status);
+                            }
+                        });
+
+
+                    }
+
+
+                    $('.btn-view').click(function () {
+                        var id = $(this).next().val();
+
+                        e.preventDefault();
+                    });
+                    $('#rideEnd').click(function () {
+                        $('#loading').modal({
+                            backdrop: 'static',
+                            keyboard: false
+                        })
+                        e.preventDefault();
+                    });
+                    $(document).ready(function(){
+                        $('#error').hide();
+                    });
+                    $('#rideFinish').click(function () {
+                        var ids = $('#bid').val();
+                        var codes = $('#code').val();
+                        $.ajax({
+
+                            url: '/Driver/endRequest',
+                            type: 'POST',
+                            async: false,
+                            dataType: 'text',
+                            data: {
+                                id: ids,code:codes
+                            },
+                            success: function(data) {
+                                // your data could be a View or Json or what ever you returned in your action method
+                                // parse your data here
+                                if(data!="")
+                                {
+                                    if(data=="error")
+                                    {
+                                        $('#error').show();
+                                    }
+                                    else
+                                    {
+                                        window.location.href = '/Driver/Requests/'
+                                    }
+                                }
+                                else
+                                {
+                                    console.log('There was some error in getting driver location.');
+                                }
+                            }
+                        });
+                        e.preventDefault();
+                    });
+            </script>
+        }

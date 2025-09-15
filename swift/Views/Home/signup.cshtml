@@ -1,0 +1,336 @@
+﻿@model swift.Models.SignupViewModels
+@{
+    ViewBag.Title = "Singup";
+    
+}
+@section styling{
+
+<style>
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+    }
+
+    .wrapper {
+        min-height: 100%;
+        position: relative;
+    }
+
+    .header {
+        padding: 10px;
+    }
+
+    .content {
+        padding-bottom: 100px; /* Height of the footer element */
+    }
+
+
+    .footer {
+        width: 100%;
+        height: 100px;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+
+    .copyright {
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+</style>
+
+<link href="~/Content/datepicker3.css" rel="stylesheet" type="text/css" media="all">
+
+
+}
+
+
+
+<!--------------------------------------------------------------------------------------->
+
+
+
+<div class="row">
+    <br /><br />
+</div>
+<div class="content">
+    <div class=" row container-fluid">
+        <div class="col-lg-3"></div>
+        <div class="col-lg-6">
+            <div class="row">
+                <br /><br />
+            </div>
+
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h1 class="panel-title">Sign Up!</h1>
+                    <span class="text-justify">
+                        Please enter the required information!
+                    </span>
+
+                </div>
+                    @using (Html.BeginForm("signup", "Home", FormMethod.Post, new { @role = "form" , id = "form1" }))
+                    {
+                        @Html.ValidationSummary(true);
+                <div class="panel-body">
+
+                    <div class="row container-fluid">
+                        <!-----------CONTACT FORM-------->
+                        <form class="contact-form" role="form">
+
+                            <ul class="list-unstyled contact-list">
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Name:</h4>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(e => e.FirstName, new { maxlength = 15, @class = "form-control focus", @placeholder = "FirstName" })
+                                            @Html.ValidationMessageFor(e => e.FirstName, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                         </div>
+                                    </div>
+
+                                    <div class="col-sm-4">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(e => e.LastName, new { maxlength = 15, @class = "form-control focus", @placeholder = "LastName" })
+                                            @Html.ValidationMessageFor(e => e.LastName, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Email:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(e => e.Email, new { @class = "form-control email", @placeholder = "EMAIL" })
+                                            @Html.ValidationMessageFor(e => e.Email, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">City:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(e => e.City, new { @class = "form-control city", @placeholder = "eg. Lahore" })
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Address:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            @Html.TextAreaFor(e => e.Adress, new { @rows = 1, @class = "form-control", @placeholder = "Enter Your Complete Address" })
+                                            @Html.ValidationMessageFor(e => e.Adress, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Phone#:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(e => e.Phone, new { @class = "form-control cell", @placeholder = "Enter Phone #" })
+                                            @Html.ValidationMessageFor(e => e.Phone, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Date of Birth:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                             @Html.TextBoxFor(e => e.DateOfBirth, new { @class = "form-control date", @placeholder = "mm/dd/yyyy" })
+                                            @Html.ValidationMessageFor(e => e.DateOfBirth, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">CNIC#:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(e => e.CNIC, new { @class = "form-control cnic", @placeholder = "00000-0000000-0" })
+                                            @Html.ValidationMessageFor(e => e.CNIC, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                         </div>
+                                    </div>
+
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Password:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">                                           
+                                             @Html.TextBoxFor(e => e.Password, new { @class = "form-control ", @placeholder = "****" })
+                                            @Html.ValidationMessageFor(e => e.Password, String.Empty, new { @style = "margin-top:2px;font-size:12px;color:red;!important" })
+                                        </div>
+                                        <p>Already have an account? <a href='@(Url.Action("login", "Home"))' class="text-warning">login!</a></p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="col-lg-10">
+                                @if (@ViewBag.success != "0")
+                                {
+                                    if (@ViewBag.success == "2")
+                                    {
+                                        <div class="alert alert-danger" id="errMessage">
+                                            <p>Account with CNIC or email already exists.</p>
+                                        </div>
+                                    }
+                                    else if (@ViewBag.success == "1")
+                                    {
+                                        <div class="alert alert-info" id="succesMessage">
+                                            <p>Account Created Successfully</p>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+
+                                }
+                            </div>
+                            <div class="col-lg-2">
+                                <div class="form-group">
+                                    <button class="btn btn-warning btn-block" id="btn_submit">Sign up</button>
+                                    <br />
+                                    
+                                    
+                                </div>
+                            </div>
+                        </form>
+
+
+                    </div>
+                </div>
+           
+                    }
+                         </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<<!--------------------------------------------------------------------------------------->
+<div class="footer">
+    <!-- container -->
+    <div class="container">
+        <div class="copyright">
+            <!-- container -->
+            <div class="container">
+                <div class="copyright-left wow fadeInLeft animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                    <p>© 2017 swift Design</p>
+                </div>
+                <div class="copyright-right wow fadeInRight animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                    <ul>
+                        <li><a href="#" class="twitter"> </a></li>
+                        <li><a href="#" class="twitter facebook"> </a></li>
+                        <li><a href="#" class="twitter chrome"> </a></li>
+                        <li><a href="#" class="twitter pinterest"> </a></li>
+                        <li><a href="#" class="twitter linkedin"> </a></li>
+                        <li><a href="#" class="twitter dribbble"> </a></li>
+                    </ul>
+                </div>
+                <div class="clearfix"> </div>
+
+            </div>
+            <!-- //container -->
+        </div>
+
+
+    </div>
+    <!-- //container -->
+</div>
+
+<!--------------------------------------------------------------------------------------->	
+
+@section scripts{
+
+
+    <script src="~/Scripts/input-mask/inputmask.js"></script>
+    <script src="~/Scripts/input-mask/jquery.inputmask.js"></script>
+    <script src="~/Scripts/input-mask/inputmask.extensions.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.js"></script>
+
+    <script type="text/javascript">
+        jQuery(document).ready(function ($) {
+
+            if(@ViewBag.success == "1")
+            {
+                $(':input').val('');
+            }
+                $("#btn_submit").click(function (e) {
+                    e.preventDefault();
+                    $("#form1").submit()
+                });
+
+            $('.cell').inputmask("0999-9999999", { "placeholder": "0___-_______" });
+            $('.cnic').inputmask("99999-9999999-9", { "placeholder": "____-_______-_" });
+
+            $('.date').datepicker({
+                startDate: '-70y',
+                endDate: '-18y'
+            });
+
+            $('.email').inputmask({
+
+                mask: "*{1,20}[.*{1,20}][.*{1,20}][.*{1,20}]@@*{1,20}[.*{2,6}][.*{1,2}]",
+
+                greedy: false,
+
+                onBeforePaste: function (pastedValue, opts) {
+
+                    pastedValue = pastedValue.toLowerCase();
+
+                    return pastedValue.replace("mailto:", "");
+
+                },
+
+                definitions: {
+
+                    '*': {
+
+                        validator: "[0-9A-Za-z!#$%&'*+/=?^_`{|}~\-]",
+
+                        cardinality: 1,
+
+                        casing: "lower"
+
+                    }
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+    
+
+}
+

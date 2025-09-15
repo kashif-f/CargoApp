@@ -1,0 +1,121 @@
+﻿@model IEnumerable<swift.Models.Complaint>
+    @{
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    }
+
+    @section styling
+{
+        <link href="~/Content/dataTables.bootstrap.css" rel="stylesheet" />
+    }
+
+    <section class="content-header">
+        <h1>
+            Complaint List
+            <small>Swift Cargo App - Dashboard</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-dashboard"></i> Complaint List</a></li>
+        </ol>
+    </section>
+
+
+    <section class="content container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="box box-warning">
+                    <div class="box-header">
+                        <h2 class="box-title">Total Complains</h2>
+                    </div>
+                    <div class="box-body">
+                        <table class="table table-bordered table-responsive grid">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        ID
+                                    </th>
+                                    <th>
+                                        User Type
+                                    </th>
+                                    <th>
+                                        Complaint
+                                    </th>
+                                    <th>
+                                        Date/Time
+                                    </th>
+                                    <th>
+                                        Complaint Status
+                                    </th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Complaint_id)
+                                        </td>
+                                        <td class="email">
+                                            @Html.DisplayFor(modelItem => item.User_type)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Complain)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Complant_DateTime)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Complaint_Status)
+                                        </td>
+
+
+
+                                    </tr>
+                                }
+                            </tbody>
+
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="remarksModal" class="modal fade" style="" role="dialog">
+        <div class="modal-dialog modal-primary">
+            <!-- Modal content-->
+            <div class="modal-content">
+                @using (Html.BeginForm("TotalCompliants", "Admin", FormMethod.Post, new { @role = "form", id = "form1" }))
+                {
+
+                }
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    @section scripts
+{
+        <script src="~/Scripts/datatables/jquery.dataTables.js"></script>
+        <script src="~/Scripts/datatables/dataTables.bootstrap.js"></script>
+        <script>
+            $(document).ready(function () {
+                $('.grid').dataTable();
+                $('#btn_reply').click(function (e) {
+                    $("#form1").submit();
+                    e.preventDefault();
+                });
+                $('.btn-remarks').click(function (e) {
+                    $("#remarksModal").modal('show');
+                    var id = $(this).next().val();
+                    var email = $(this).closest("tr").find(".email").text().trim();
+                    $("#replyID").val(id);
+                    $("#replyEmail").val(email);
+                    e.preventDefault();
+                });
+            });
+        </script>
+    }

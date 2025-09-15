@@ -1,0 +1,38 @@
+﻿@if (@ViewBag.Role == "1")
+{
+    //Admin
+    <li class="active"><a href='@(Url.Action("Dashboard", "Admin"))'><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
+    <li class=""><a href='@(Url.Action("ContactUsList", "Admin"))'><i class="fa fa-envelope"></i> <span>Messages</span></a></li>
+    
+   <li class="treeview">
+          <a href="#"><i class="fa fa-bell-o"></i> <span>Comliants</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+              </span>
+          </a>
+          <ul class="treeview-menu">
+              <li class=""><a href='@(Url.Action("CustomerCompliantList", "Admin"))'><i class="fa fa-circle-o"></i> <span>Customer</span></a></li>
+              <li class=""><a href='@(Url.Action("DriverCompliantList", "Admin"))'><i class="fa fa-circle-o"></i> <span>Driver</span></a></li>
+           </ul>
+        </li>
+
+
+
+}
+
+else if (@ViewBag.Role == "3")
+{
+    //Driver
+    <li class="active"><a href='@(Url.Action("Requests", "Driver"))'><i class="fa fa-bell"></i> <span>Requests</span></a></li>
+    <li><a href='@(Url.Action("DriverProfile", "Driver"))'><i class="fa fa-user"></i> <span>Profile</span></a></li>
+ <li><a href='@(Url.Action("DriverCompliant", "Driver"))'><i class="fa fa-comment"></i> <span>Compliants</span></a></li>
+ <li><a href='@(Url.Action("DriverFeedback", "Driver"))'><i class="fa fa-star"></i> <span>Feedback</span></a></li>
+}
+else if (@ViewBag.Role == "2")
+{
+    //Customer
+    <li class="active"><a href='@(Url.Action("Booking", "Customer"))'><i class="fa fa-ticket"></i> <span>Booking</span></a></li>
+    <li><a href='@(Url.Action("CustomerProfile", "Customer"))'><i class="fa fa-user"></i> <span>Profile</span></a></li>
+ <li><a href='@(Url.Action("CustomerCompliant", "Customer"))'><i class="fa fa-comment"></i> <span>Compliants</span></a></li>
+ <li><a href='@(Url.Action("CustomerFeedback", "Customer"))'><i class="fa fa-star"></i> <span>Feedback</span></a></li>
+}

@@ -1,0 +1,216 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+@section styling{
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        .wrapper {
+            min-height: 100%;
+            position: relative;
+        }
+
+        .header {
+            padding: 10px;
+        }
+
+        .content {
+            padding-bottom: 100px; /* Height of the footer element */
+        }
+
+
+        .footer {
+            width: 100%;
+            height: 100px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .copyright {
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+    </style>
+
+
+}
+
+
+
+<!--------------------------------------------------------------------------------------->
+
+
+<div class="content">
+    <div class=" row container-fluid">
+        <div class="col-lg-3">
+        </div>
+        <div class="col-lg-6">
+            <div class="row">
+                <br /><br /><br /><br />
+            </div>
+            <div class="row">
+                <br /><br /><br />
+            </div>
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h1 class="panel-title">Login!</h1>
+                    <span class="text-justify">
+                        Please enter the required information!
+                        </sp>
+                </div>
+                <div class="panel-body">
+                    <div class="row container-fluid">
+
+
+
+                        <!-----------CONTACT FORM-------->
+                        @using (Html.BeginForm("login", "Home", FormMethod.Post, new { @role = "form", id = "form1" }))
+                        {
+                            <ul class="list-unstyled contact-list">
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Email 	:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control form-control-white email" required="" name="login_user" placeholder="someone@abc.com">
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <div class="col-sm-3">
+                                        <h4 style="color:orange;">Password*:</h4>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="form-group">
+                                            <input type="password" class="form-control form-control-white" required="" name="login_password" placeholder="####">
+
+                                        </div>
+                                        <p>Not having an account? <a href='@(Url.Action("signup", "Home"))' class="text-warning">Sign up!</a></p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <a href="#" id="btn_login" class="btn btn-warning btn-navbar pull-right">Login</a>
+                                </div>
+                                <div class="col-lg-4">
+                                    <a href='@(Url.Action("recoverPassword", "Home"))' class="text-warning">Forgotten account?</a>
+                                </div>
+                                <div class="col-lg-4"></div>
+                                <div class="col-lg-4"></div>
+                            </div>
+
+
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+        </div>
+
+
+
+        <div class="row">
+            <br /><br />
+        </div>
+        <div class="row">
+            <br /><br />
+        </div>
+    </div>
+</div>
+
+
+<!--------------------------------------------------------------------------------------->
+<div class="footer">
+    <!-- container -->
+    <div class="container">
+        <div class="copyright">
+            <!-- container -->
+            <div class="container">
+                <div class="copyright-left wow fadeInLeft animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                    <p>© 2017 swift Design</p>
+                </div>
+                <div class="copyright-right wow fadeInRight animated" data-wow-delay="0.4s" style="visibility: visible; -webkit-animation-delay: 0.4s;">
+                    <ul>
+                        <li><a href="#" class="twitter"> </a></li>
+                        <li><a href="#" class="twitter facebook"> </a></li>
+                        <li><a href="#" class="twitter chrome"> </a></li>
+                        <li><a href="#" class="twitter pinterest"> </a></li>
+                        <li><a href="#" class="twitter linkedin"> </a></li>
+                        <li><a href="#" class="twitter dribbble"> </a></li>
+                    </ul>
+                </div>
+                <div class="clearfix"> </div>
+
+            </div>
+            <!-- //container -->
+        </div>
+
+
+    </div>
+    <!-- //container -->
+</div>
+
+<!-------------------------------------------------------------------------------------->
+@section scripts{
+
+
+    <script src="~/Scripts/input-mask/inputmask.js"></script>
+    <script src="~/Scripts/input-mask/jquery.inputmask.js"></script>
+    <script src="~/Scripts/input-mask/inputmask.extensions.js"></script>
+
+
+    <script type="text/javascript">
+        jQuery(document).ready(function ($) {
+
+            $("#btn_login").click(function (e) {
+                e.preventDefault();
+                $("#form1").submit();
+            });
+
+            $('.email').inputmask({
+
+                mask: "*{1,20}[.*{1,20}][.*{1,20}][.*{1,20}]@@*{1,20}[.*{2,6}][.*{1,2}]",
+
+                greedy: false,
+
+                onBeforePaste: function (pastedValue, opts) {
+
+                    pastedValue = pastedValue.toLowerCase();
+
+                    return pastedValue.replace("mailto:", "");
+
+                },
+
+                definitions: {
+
+                    '*': {
+
+                        validator: "[0-9A-Za-z!#$%&'*+/=?^_`{|}~\-]",
+
+                        cardinality: 1,
+
+                        casing: "lower"
+
+                    }
+
+                }
+
+            });
+        });
+    </script>
+}

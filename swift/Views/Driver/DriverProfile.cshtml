@@ -1,0 +1,149 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<section class="content-header">
+    <h1>
+        Welcome
+        <small>Swift Cargo App - Driver Profile</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+    </ol>
+</section>
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-green">
+                <div class="inner">
+                    <h3>5</h3>
+
+                    <p>Total Rides</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-user"></i>
+                </div>
+                <a href='@(Url.Action("TotalRides", "Driver"))' class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-md-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-blue">
+                <div class="inner">
+                    <h3>0</h3>
+
+                    <p>Rides Today</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-user"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-md-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-yellow">
+                <div class="inner">
+                    <h3>0</h3>
+
+                    <p>Ongoing Rides</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-bell"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+        <div class="col-md-3 col-xs-6">
+            <!-- small box -->
+            <div class="small-box bg-red">
+                <div class="inner">
+                    <h3>0</h3>
+
+                    <p>Feedback/Compliants</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-feed"></i>
+                </div>
+                <a href="#" class="small-box-footer">More info <i class="fa fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+
+    </div>
+    <!-- /.row -->
+
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Profile Image -->
+            <div class="box box-primary">
+                <div class="box-body box-profile">
+                    <img class="profile-user-img img-responsive img-circle" src="~/images/avatar5.png" alt="User profile picture">
+                    <h3 class="profile-username text-center">Rubab Zahara</h3>
+                    <p class="text-muted text-center">Driver</p>
+                    <div class="list-group list-group-unbordered">
+                        <hr />
+                        <!-- /.box-header -->
+                        <div class="col-md-6">
+                            <div class="box-body">
+                                <strong><i class="fa fa-book margin-r-5"></i> Email</strong>
+                                <p class="text-muted">
+                                    Rubab@gmail.com
+                                </p>
+                                <hr>
+                                <strong><i class="fa fa-map-marker margin-r-5"></i>Phone Number</strong>
+                                <p class="text-muted">0321-6755723</p>
+                                <hr>
+                                <strong><i class="fa fa-pencil margin-r-5"></i> Date Of Birth</strong>
+                                <p>
+                                    18-March-1995
+                                </p>
+                                <hr>
+                                <strong><i class="fa fa-file-text-o margin-r-5"></i> Address</strong>
+                                <p>Gc University Lahore</p>
+                            </div>
+                            <!-- /.box-body -->
+                        </div>
+                        <!-- /.box-header -->
+                        <div class="col-md-6">
+                            <div class="box-body">
+                                <strong><i class="fa fa-book margin-r-5"></i> CNIC</strong>
+                                <p class="text-muted">
+                                    31303-7726016-2
+                                </p>
+                                <hr>
+                                <strong><i class="fa fa-map-marker margin-r-5"></i>Post</strong>
+                                <p class="text-muted">Administration</p>
+                                <hr>
+                                <strong><i class="fa fa-pencil margin-r-5"></i> City</strong>
+                                <p>
+                                    Lahore
+                                </p>
+                                <hr>
+                                <strong><i class="fa fa-file-text-o margin-r-5"></i> Country</strong>
+                                <p>Pakistan</p>
+                            </div>
+                            <!-- /.box-body -->
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /.box-body -->
+            </div>
+            <!-- /.box -->
+            <!-- About Me Box -->
+            <!-- /.box -->
+            <a href="#" class="btn btn-primary btn-block"><b>Edit</b></a>
+        </div>
+        <!-- /.col -->
+        <!-- /.col -->
+    </div>
+    <!-- /.row -->
+</section>
+@section scripts
+{
+
+}

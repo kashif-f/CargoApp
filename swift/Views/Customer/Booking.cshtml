@@ -1,0 +1,571 @@
+﻿@model swift.Models.BookingViewModel
+@{
+    ViewBag.Title = "Booking - Customer";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@section styling
+{
+    <link href="~/Content/orange.css" rel="stylesheet" />
+
+<style>
+    #map {
+        height: 350px;
+    }
+
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    #description {
+        font-family: Roboto;
+        font-size: 15px;
+        font-weight: 300;
+    }
+
+
+    #infowindow-content {
+        display: none;
+    }
+
+    #map #infowindow-content {
+        display: inline;
+    }
+
+
+
+    #pac-container {
+        padding-bottom: 12px;
+        margin-right: 12px;
+    }
+
+    .pac-controls {
+        display: inline-block;
+        padding: 5px 11px;
+    }
+
+        .pac-controls label {
+            font-family: Roboto;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+    #pac-input {
+        background-color: #fff;
+        font-family: Roboto;
+        font-size: 15px;
+        font-weight: 300;
+        margin-left: 12px;
+        padding: 0 11px 0 13px;
+        text-overflow: ellipsis;
+        width: 400px;
+    }
+
+        #pac-input:focus {
+            border-color: #4d90fe;
+        }
+
+    #title {
+        color: #fff;
+        background-color: #4d90fe;
+        font-size: 25px;
+        font-weight: 500;
+        padding: 6px 12px;
+    }
+</style>
+
+
+}
+
+<section class="content-header">
+    <h1>
+        Welcome
+        <small>Swift Cargo App - Customer Dashboard</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+    </ol>
+</section>
+
+@using (Html.BeginForm("Booking", "Customer", FormMethod.Post, new { @role = "form", id = "form1" }))
+{
+    <section class="content container-fluid">
+        <div class="col-lg-12">
+            <div class="box box-warning">
+                <div class="box-header">
+                    <h1 class="box-title">Please Enter Your Source and Destination location!</h1>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="map"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <hr />
+                        <div class="col-md-12">
+                            <div class="pac-card" id="pac-card">
+                                <ul class="form-group list-unstyled">
+                                    <li class="col-sm-6">
+                                        @Html.TextBoxFor(x => x.srcAddress, new { @id="pac-input",@class="form-control",@placeholder="Enter Source Location"})
+                                        @Html.HiddenFor(x=>x.srcLocation)
+                                    </li>
+                                    <li class="col-sm-6">
+                                        <input type="hidden" id="hiddenlatitude"/>
+                                        <input type="hidden" id="hiddenlongitude" />
+                                        @Html.HiddenFor(x => x.destLocation)
+                                        @Html.TextBoxFor(x => x.destAddress, new { @id = "pac-input1", @class = "form-control", @placeholder = "Enter Destination Location" })
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div id="data"></div>
+                        <div id="data1"></div>
+                        <div id="data2"></div>
+                        <div id="data3"></div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="box box-warning">
+                <div class="box-header">
+                    <h1 class="box-title">Please Select Your Desired Vehicle!</h1>
+                </div>
+
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            @foreach (var veh in Model.vehicleType)
+                            {
+                                <div class="col-sm-3">
+                                    <div class="box box-solid box-default">
+                                        <div class="box-header">
+                                            <h1 class="box-title">@veh.Vechicle_Type</h1>
+                                            <div class="pull-right">
+                                                <input name="Vechicle_Type" type="radio" class="flat-orange pull-right"  value="" />
+                                            </div>
+
+                                        </div>
+                                        <div class="box-body">
+                                            <a target="_blank" href="#">
+                                                <img class="img-circle img-responsive text-center" src="@veh.Vehicle_icon">
+                                                
+                                            </a>
+                                            <div><br /> <p class="text-center"><b>Max Weight :</b>@veh.Max_Weight kg</p></div>
+                                        </div>
+                                        <div class="box-footer">
+                                            <input type="hidden" name="Vehicle_type_id" value="@veh.Vechicle_type_Id" />
+                                            <a href="#" class="btn btn-default btn-block vehbtn">Select</a>
+                                            <input type="hidden" value="@veh.Price_per_km" />
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @Html.HiddenFor(x => x.SelectedVehicleType, new { @id = "selectedVehicle" })
+                        </div>
+
+                    </div>
+                </div>
+             </div>
+            
+            <div class="box box-warning">
+                <div class="row">
+                    <div class="col-lg-12">
+
+                        <div class="col-sm-12">
+                            <div class="col-md-6">
+
+                                <div class="box-header">
+                                    <h1 class="box-title" style="color:orange">Cargo Details</h1>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <ul class="list-unstyled">
+                                                <li class="form-group">
+                                                    <label class="control-label">Cargo Type</label>
+                                                    @Html.DropDownListFor(x => x.SelectedType, Model.CargoType, "Select Cargo Type", new { @class = "form-control" })
+                                                    @Html.HiddenFor(x=>x.SelectedCargoType)
+                                                </li>
+                                                <li class="form-group">
+                                                    <label class="control-label">Cargo Weight (in kg)</label>
+                                                    @Html.TextBoxFor(x => x.weight, new { @class = "form-control",@placeholder="0.0" })
+                                                </li>
+                                                <li class="form-group">
+                                                    <label class="control-label">Cargo Description</label>
+                                                    @Html.TextAreaFor(x => x.description, new { @class = "form-control", @rows = 1, @placeholder = "Enter Description of Cargo" })
+                                                </li>
+                                               
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6">
+                                <div class="box-header">
+                                    <h1 class="box-title"> </h1>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <ul class="list-unstyled">
+                                                <li class="form-group">
+                                                    <label class="control-label">Estimated Fare</label>
+                                                    <input type="text" name="estFare" id="estFare" class="form-control" readonly="readonly" value=" " />
+
+                                                </li>
+                                                <li class="form-group">
+                                                    <label class="control-label">Estimated Time of Travel</label>
+                                                    <input type="text" name="estTime" id="duration" class="form-control" readonly="readonly" value=" " />
+
+
+
+                                                </li>
+                                                <li class="form-group">
+                                                    <label class="control-label">Estimated Distance</label>
+                                                    <input type="text" name="estDistance" id="distance" class="form-control" readonly="readonly" value=" " />
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="col-sm-12">
+
+                            <div class="col-md-6">
+
+                                <div class="box-header">
+                                    <h1 class="box-title" style="color:orange" > Recieving Person's Details</h1>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <ul class="list-unstyled">
+                                                <li class="form-group">
+                                                    <label class="control-label">Name</label>
+                                                    @Html.TextBoxFor(x => x.ReceiverName, new {@class="form-control",@placeholder="Enter Receiver Name" })
+                                                </li>
+                                                <li class="form-group">
+                                                    <label class="control-label">Address</label>
+                                                    @Html.TextBoxFor(x => x.ReceiverAddress, new { @class = "form-control", @placeholder = "Enter Receiver Address" })
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-6">
+                                <div class="box-header">
+
+                                    <h1 class="box-title"></h1>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <ul class="list-unstyled">
+                                                <li class="form-group">
+                                                    <label class="control-label">Phone Number</label>
+                                                    @Html.TextBoxFor(x => x.ReceiverNumber, new { @class = "form-control cell", @placeholder = "Enter Receiver Contact" })
+                                                </li>
+                                                <li class="form-group">
+                                                    <label class="control-label">Email</label>
+                                                    @Html.TextBoxFor(x => x.ReceiverEmail, new { @class = "form-control email", @placeholder = "Enter Receiver Email" })
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                           </div>
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <a href="#" id="btn_request" class="btn btn-warning btn-block ">Send Request</a>
+                                    <br />
+                                    @if(@ViewBag.success=="1")
+                                    {
+                                    <div class="alert alert-success">
+                                        Your Request has been placed successfully. 
+                                    </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                </div>
+            
+                
+                 
+                </div>
+               
+            </div>
+    </section>
+}
+@section scripts
+{
+
+<script src="~/Scripts/input-mask/inputmask.js"></script>
+<script src="~/Scripts/input-mask/jquery.inputmask.js"></script>
+<script src="~/Scripts/input-mask/inputmask.extensions.js"></script>
+
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBp3r7sXM-MVEv0PDTuNVfX_frw0zL9BGY&libraries=places&callback=initMap" async defer></script>
+
+
+   <script>
+       $(document).ready(function () {
+
+           if(@ViewBag.success == "1")
+           {
+               $(":input").val('');
+           }
+       });
+    var temp_lat = '';
+    var temp_lng = '';
+
+    function initMap() {
+        var map = new google.maps.Map(document.getElementById('map'), {
+            center: { lat: 31.5546, lng: 74.3572 },
+            zoom: 13
+
+        });
+        new Direction(map);
+    }
+    function Direction(map) {
+        this.map = map;
+        this.originPlaceId = null;
+        this.destinationPlaceId = null;
+        this.travelMode = 'DRIVING';
+        var input = document.getElementById('pac-input');
+        var input1 = document.getElementById('pac-input1');
+        var modeSelector = document.getElementById('DRIVING');
+
+
+        this.directionsService = new google.maps.DirectionsService;
+        this.directionsDisplay = new google.maps.DirectionsRenderer;
+        this.directionsDisplay.setMap(map);
+
+        var autocomplete = new google.maps.places.Autocomplete(input, { placeIdOnly: true });
+        var autocomplete1 = new google.maps.places.Autocomplete(input1, { placeIdOnly: true });
+
+        this.setupPlaceChangedListener(autocomplete, 'ORIG');
+        this.setupPlaceChangedListener(autocomplete1, 'DEST');
+        //this.map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+        //this.map.controls[google.maps.ControlPosition.TOP_LEFT].push(input1);
+        //this.map.controls[google.maps.ControlPosition.TOP_LEFT].push(modeSelector);
+    }
+    Direction.prototype.setupClickListener = function (id, mode) {
+        var radioButton = document.getElementById(id);
+        var me = this;
+        radioButton.addEventListener('click', function () {
+            me.travelMode = mode;
+            me.route();
+        });
+    };
+    Direction.prototype.setupPlaceChangedListener = function (autocomplete, mode) {
+        var temp_lat = null;
+        var temp_lng = null;
+        var me = this;
+        autocomplete.bindTo('bounds', this.map);
+        autocomplete.addListener('place_changed', function () {
+            var place = autocomplete.getPlace();
+
+            if (!place.place_id) {
+                window.alert("Please select an option from the dropdown list.");
+                return;
+            }
+            if (mode === 'ORIG') {
+                me.originPlaceId = place.place_id;
+
+                var geocoder = new google.maps.Geocoder();
+                var address = document.getElementById('pac-input').value;
+                geocoder.geocode({ 'address': address }, function (results, status) {
+                    if (status == google.maps.GeocoderStatus.OK) {
+                        var latitude = results[0].geometry.location.lat();
+                        var longitude = results[0].geometry.location.lng();
+                        //document.getElementById("data").innerHTML = latitude + ", " + longitude;
+                        document.getElementById('hiddenlatitude').value = latitude;
+                        document.getElementById('hiddenlongitude').value = longitude;
+
+
+                    } else {
+                        alert("Request failed.")
+                    }
+                });
+
+            }
+            else {
+                me.destinationPlaceId = place.place_id;
+                var geocoder = new google.maps.Geocoder();
+                var address = document.getElementById('pac-input1').value;
+                geocoder.geocode({ 'address': address }, function (results, status) {
+                    if (status == google.maps.GeocoderStatus.OK) {
+                        var latitude = results[0].geometry.location.lat();
+                        var longitude = results[0].geometry.location.lng();
+                        //document.getElementById("data1").innerHTML = latitude + ", " + longitude;
+                        origin_lat = document.getElementById('hiddenlatitude').value;// Is trha kia hn an me ee mgr hoa ni print
+                        origin_lng = document.getElementById('hiddenlongitude').value;
+
+                        distance(origin_lat, origin_lng, latitude, longitude);
+
+                    } else {
+                        alert("Request failed.")
+                    }
+                });
+            }
+
+            me.route();
+        });
+    };
+    Direction.prototype.route = function () {
+        if (!this.originPlaceId || !this.destinationPlaceId) {
+            return;
+        }
+        var me = this;
+
+        this.directionsService.route({
+            origin: { 'placeId': this.originPlaceId },
+            destination: { 'placeId': this.destinationPlaceId },
+            travelMode: this.travelMode
+        }, function (response, status) {
+            if (status === 'OK') {
+                me.directionsDisplay.setDirections(response);
+            } else {
+                window.alert('Directions request failed due to ' + status);
+            }
+
+        });
+    };
+
+
+    function distance(temp_lat, temp_lng, latitude, longitude) {
+        //document.getElementById("data2").innerHTML = temp_lat + ", " + temp_lng;
+        //document.getElementById("data3").innerHTML = latitude + ", " + longitude;
+        $('#srcLocation').val(temp_lat + "," + temp_lng);
+        $('#destLocation').val(latitude + "," + longitude);
+        var distanceService = new google.maps.DistanceMatrixService();
+        var d = new Date();
+        distanceService.getDistanceMatrix({
+            origins: [temp_lat + "," + temp_lng],
+            destinations: [latitude + "," + longitude],
+            travelMode: google.maps.TravelMode.DRIVING,
+            unitSystem: google.maps.UnitSystem.METRIC,
+            transitOptions: {
+                departureTime: d
+            },
+            durationInTraffic: true,
+            avoidHighways: false,
+            avoidTolls: false
+        },
+        function (response, status) {
+            if (status !== google.maps.DistanceMatrixStatus.OK) {
+                alert('Error was: ' + status);
+            } else {
+                console.log(response);
+                $('#duration').show().val((response.rows[0].elements[0].duration.text));
+                $('#distance').show().val((response.rows[0].elements[0].distance.text));
+          
+
+
+            }
+        });
+        //var service = new google.maps.DistanceMatrixService();
+        //service.getDistanceMatrix({
+        // origins: [ temp_lat + "," + temp_lng ],
+        //destinations: [ latitude + "," + longitude ],
+        //travelMode: google.maps.TravelMode.DRIVING,
+        //unitSystem: google.maps.UnitSystem.METRIC,
+        //durationInTraffic: true,
+        // avoidHighways: false,
+        //avoidTolls: false
+        // }, function (response, status) {
+        //if (status == google.maps.DistanceMatrixStatus.OK && response.rows[0].elements[0].status != "ZERO_RESULTS") {
+        //var distance = response.rows[0].elements[0].distance.text;
+        //   var duration = response.rows[0].elements[0].duration.text;
+        // var dvDistance = document.getElementById("dvDistance");
+        //dvDistance.innerHTML = "";
+        //  dvDistance.innerHTML += "Distance: " + distance + "<br />";
+        // dvDistance.innerHTML += "Duration:" + duration;
+
+        // } else {
+        //   alert("Unable to find the distance via road.");
+        //}
+        // });
+    }
+
+    $('.cell').inputmask("0999-9999999", { "placeholder": "0___-_______" });
+    $('.email').inputmask({
+
+        mask: "*{1,20}[.*{1,20}][.*{1,20}][.*{1,20}]@@*{1,20}[.*{2,6}][.*{1,2}]",
+
+        greedy: false,
+
+        onBeforePaste: function (pastedValue, opts) {
+
+            pastedValue = pastedValue.toLowerCase();
+
+            return pastedValue.replace("mailto:", "");
+
+        },
+
+        definitions: {
+
+            '*': {
+
+                validator: "[0-9A-Za-z!#$%&'*+/=?^_`{|}~\-]",
+
+                cardinality: 1,
+
+                casing: "lower"
+
+            }
+
+        }
+
+    });
+
+</script>
+
+
+    <script src="~/Scripts/icheck.js"></script>
+    <script>
+
+        $("#SelectedType").on("change", function (e) {
+            $("#SelectedCargoType").val($('#SelectedType option:selected').val());
+        });
+        
+
+
+
+        $('input[type="radio"].flat-orange').iCheck({
+        radioClass: 'iradio_flat-orange'
+        });
+
+        $("#btn_request").click(function (e) {
+            e.preventDefault();
+            $("#form1").submit();
+        });
+
+        $('.vehbtn').click(function (e) {
+            var radio = $(this).closest(".box").find(".flat-orange");
+            var id = $(this).prev().val();
+            radio.iCheck("toggle");
+            var price = $(this).next().val();
+            var distance = $('#distance').val().replace("km", "").trim();
+            var calPrice = Math.round(price * distance);
+            $('#estFare').val('Rs. '+calPrice);
+            $('#selectedVehicle').val(id);
+            e.preventDefault();
+        });
+
+    </script>
+      
+    
+    }

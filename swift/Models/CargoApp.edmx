@@ -1,0 +1,984 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Cargo_dbModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="Admin_id" />
+          </Key>
+          <Property Name="Admin_id" Type="int" Nullable="false" />
+          <Property Name="First_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Last_Name" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="cargo">
+          <Key>
+            <PropertyRef Name="cargo_Id" />
+          </Key>
+          <Property Name="cargo_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="cargo_type" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="City">
+          <Key>
+            <PropertyRef Name="City_id" />
+          </Key>
+          <Property Name="City_id" Type="int" Nullable="false" />
+          <Property Name="City_name" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Complaints">
+          <Key>
+            <PropertyRef Name="Complaint_id" />
+          </Key>
+          <Property Name="Complaint_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="User_type" Type="int" />
+          <Property Name="Driver_id" Type="int" />
+          <Property Name="Customer_id" Type="int" />
+          <Property Name="Complain" Type="varchar" MaxLength="1000" />
+          <Property Name="Complant_DateTime" Type="datetime" />
+          <Property Name="Complaint_Status" Type="varchar" MaxLength="50" />
+          <Property Name="Complaint_Remarks" Type="varchar" MaxLength="5000" />
+        </EntityType>
+        <EntityType Name="contact_us">
+          <Key>
+            <PropertyRef Name="contact_id" />
+          </Key>
+          <Property Name="contact_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="contact_number" Type="varchar" MaxLength="50" />
+          <Property Name="contact_subject" Type="varchar" MaxLength="500" />
+          <Property Name="contact_message" Type="varchar" MaxLength="3000" />
+          <Property Name="contact_name" Type="varchar" MaxLength="100" />
+          <Property Name="contact_email" Type="varchar" MaxLength="250" />
+          <Property Name="contact_reply" Type="varchar" MaxLength="3000" />
+          <Property Name="contact_datetime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Customer_Balance">
+          <Key>
+            <PropertyRef Name="Balance_id" />
+          </Key>
+          <Property Name="Balance_id" Type="int" Nullable="false" />
+          <Property Name="Customer_id" Type="int" />
+          <Property Name="Customer_Balance" Type="char" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Customer_Payments">
+          <Key>
+            <PropertyRef Name="Payment_id" />
+          </Key>
+          <Property Name="Payment_id" Type="int" Nullable="false" />
+          <Property Name="Customer_id" Type="int" />
+          <Property Name="Customer_Fare" Type="char" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Customers">
+          <Key>
+            <PropertyRef Name="Customer_id" />
+          </Key>
+          <Property Name="Customer_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Customer_First_Name" Type="varchar" MaxLength="250" />
+          <Property Name="Customer_last_Name" Type="varchar" MaxLength="250" />
+          <Property Name="Customer_Email" Type="varchar" MaxLength="500" />
+          <Property Name="Gender_id" Type="int" />
+          <Property Name="Date_Of_Birth" Type="varchar" MaxLength="50" />
+          <Property Name="Customer_CNIC" Type="varchar" MaxLength="50" />
+          <Property Name="Address" Type="varchar" MaxLength="500" />
+          <Property Name="Phone_Number" Type="varchar" MaxLength="50" />
+          <Property Name="Country" Type="varchar" MaxLength="50" />
+          <Property Name="Picture_Path" Type="char" MaxLength="100" />
+          <Property Name="City_id" Type="int" />
+          <Property Name="fk_login" Type="int" />
+        </EntityType>
+        <EntityType Name="Driver_Balance">
+          <Key>
+            <PropertyRef Name="Balance_id" />
+          </Key>
+          <Property Name="Balance_id" Type="int" Nullable="false" />
+          <Property Name="Driver_id" Type="int" />
+          <Property Name="Driver_Balance" Type="char" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Driver_Payments">
+          <Key>
+            <PropertyRef Name="Payment_id" />
+          </Key>
+          <Property Name="Payment_id" Type="int" Nullable="false" />
+          <Property Name="Driver_id" Type="int" />
+          <Property Name="Driver_Fare" Type="char" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Drivers">
+          <Key>
+            <PropertyRef Name="Driver_Id" />
+          </Key>
+          <Property Name="Driver_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Driver_First_Name" Type="varchar" MaxLength="250" />
+          <Property Name="Driver_Last_Name" Type="varchar" MaxLength="250" />
+          <Property Name="Driver_Father_Name" Type="varchar" MaxLength="250" />
+          <Property Name="Driver_CNIC" Type="varchar" MaxLength="30" />
+          <Property Name="Driver_Father_CNIC" Type="varchar" MaxLength="30" />
+          <Property Name="Date_Of_Birth" Type="varchar" MaxLength="250" />
+          <Property Name="Gender_id" Type="int" />
+          <Property Name="Nationality" Type="varchar" MaxLength="250" />
+          <Property Name="Driver_local_Adresss" Type="varchar" MaxLength="1000" />
+          <Property Name="Driver_permanent_address" Type="varchar" MaxLength="1000" />
+          <Property Name="City_id" Type="int" />
+          <Property Name="Country" Type="varchar" MaxLength="50" />
+          <Property Name="Picture_Path" Type="varchar" MaxLength="1000" />
+          <Property Name="Driver_Designation" Type="varchar" MaxLength="500" />
+          <Property Name="Experience" Type="varchar" MaxLength="100" />
+          <Property Name="Salary" Type="varchar" MaxLength="500" />
+          <Property Name="Starting_date" Type="datetime" />
+          <Property Name="End_date" Type="varchar" MaxLength="250" />
+          <Property Name="License" Type="varchar" MaxLength="100" />
+          <Property Name="Phone_Number" Type="varchar" MaxLength="50" />
+          <Property Name="Email" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="FeedBack">
+          <Key>
+            <PropertyRef Name="FeedBack_id" />
+          </Key>
+          <Property Name="FeedBack_id" Type="int" Nullable="false" />
+          <Property Name="Customer_id" Type="int" />
+          <Property Name="Driver_Id" Type="int" />
+          <Property Name="User_type" Type="int" />
+          <Property Name="Rating" Type="char" MaxLength="5" />
+        </EntityType>
+        <EntityType Name="gender">
+          <Key>
+            <PropertyRef Name="Gender_Id" />
+          </Key>
+          <Property Name="Gender_Id" Type="int" Nullable="false" />
+          <Property Name="Selection" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="location">
+          <Key>
+            <PropertyRef Name="Location_id" />
+          </Key>
+          <Property Name="Location_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Order_id" Type="int" />
+          <Property Name="fk_driver" Type="int" />
+          <Property Name="lat" Type="float" />
+          <Property Name="lng" Type="float" />
+        </EntityType>
+        <EntityType Name="login">
+          <Key>
+            <PropertyRef Name="login_id" />
+          </Key>
+          <Property Name="login_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="login_username" Type="varchar" MaxLength="250" Nullable="false" />
+          <Property Name="login_password" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="login_name" Type="varchar" MaxLength="500" />
+          <Property Name="login_email" Type="varchar" MaxLength="250" />
+          <Property Name="fk_logintype" Type="int" />
+        </EntityType>
+        <EntityType Name="Login_type">
+          <Key>
+            <PropertyRef Name="logintype_id" />
+          </Key>
+          <Property Name="logintype_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="logintype_name" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Order_status">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="status_name" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Orders">
+          <Key>
+            <PropertyRef Name="Booking_Id" />
+          </Key>
+          <Property Name="Booking_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Customer_id" Type="int" />
+          <Property Name="where_from" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="Where_to" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="Cargo_type" Type="int" />
+          <Property Name="Cargo_details" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="fk_vehicletype" Type="int" />
+          <Property Name="Cargo_Weight" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="Date_Of_Booking" Type="datetime" />
+          <Property Name="Estimated_Time" Type="varchar" MaxLength="255" />
+          <Property Name="Estimated_Fare" Type="int" />
+          <Property Name="Estimated_Distance" Type="varchar" MaxLength="255" />
+          <Property Name="Receiver_Name" Type="varchar" MaxLength="500" />
+          <Property Name="Receiver_Phone" Type="varchar" MaxLength="50" />
+          <Property Name="Receiver_Email" Type="varchar" MaxLength="255" />
+          <Property Name="Receiver_Address" Type="varchar" MaxLength="1000" />
+          <Property Name="Source_Address" Type="varchar" MaxLength="1000" />
+          <Property Name="Destination_Address" Type="varchar" MaxLength="1000" />
+          <Property Name="IsCancel" Type="int" Nullable="false" />
+          <Property Name="IsAccepted" Type="int" />
+          <Property Name="fk_Driver" Type="int" />
+          <Property Name="fk_status" Type="int" />
+        </EntityType>
+        <EntityType Name="Reserved">
+          <Key>
+            <PropertyRef Name="Reservation_Id" />
+          </Key>
+          <Property Name="Reservation_Id" Type="int" Nullable="false" />
+          <Property Name="Order_id" Type="int" />
+          <Property Name="Customer_id" Type="int" />
+          <Property Name="Vechicle_Id" Type="int" />
+          <Property Name="Start_Time" Type="time" Precision="7" />
+          <Property Name="End_Time" Type="time" Precision="7" />
+          <Property Name="Total_Time" Type="time" Precision="7" />
+          <Property Name="Total_Fare" Type="varchar" MaxLength="8000" />
+          <Property Name="Total_Distance" Type="int" />
+        </EntityType>
+        <EntityType Name="Ride_Path">
+          <Key>
+            <PropertyRef Name="Path_id" />
+          </Key>
+          <Property Name="Path_id" Type="int" Nullable="false" />
+          <Property Name="Reserved_id" Type="int" />
+          <Property Name="Location_Name" Type="varchar" MaxLength="100" />
+          <Property Name="Location" Type="geography" />
+        </EntityType>
+        <EntityType Name="User_type">
+          <Key>
+            <PropertyRef Name="Type_id" />
+          </Key>
+          <Property Name="Type_id" Type="int" Nullable="false" />
+          <Property Name="Type_Name" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Vechicles">
+          <Key>
+            <PropertyRef Name="Vechicle_Id" />
+          </Key>
+          <Property Name="Vechicle_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Vechicle_Name" Type="varchar" MaxLength="250" />
+          <Property Name="Vechicle_Model" Type="varchar" MaxLength="250" />
+          <Property Name="fk_vehicletype" Type="int" />
+          <Property Name="Vechical_Number" Type="varchar" MaxLength="250" />
+          <Property Name="Driver_id" Type="int" />
+        </EntityType>
+        <EntityType Name="Vechicles_Type">
+          <Key>
+            <PropertyRef Name="Vechicle_type_Id" />
+          </Key>
+          <Property Name="Vechicle_type_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Vechicle_Type" Type="varchar" MaxLength="500" />
+          <Property Name="Max_Weight" Type="float" />
+          <Property Name="Price_per_km" Type="float" />
+          <Property Name="Price_per_minute" Type="float" />
+          <Property Name="Vehicle_icon" Type="varchar" MaxLength="1000" />
+        </EntityType>
+        <Association Name="fk_vchtype">
+          <End Role="Orders" Type="Self.Orders" Multiplicity="0..1" />
+          <End Role="Reserved" Type="Self.Reserved" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Orders">
+              <PropertyRef Name="Booking_Id" />
+            </Principal>
+            <Dependent Role="Reserved">
+              <PropertyRef Name="Order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_vctype">
+          <End Role="Reserved" Type="Self.Reserved" Multiplicity="0..1" />
+          <End Role="Ride_Path" Type="Self.Ride_Path" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reserved">
+              <PropertyRef Name="Reservation_Id" />
+            </Principal>
+            <Dependent Role="Ride_Path">
+              <PropertyRef Name="Reserved_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_vechtpe">
+          <End Role="Vechicles" Type="Self.Vechicles" Multiplicity="0..1" />
+          <End Role="Reserved" Type="Self.Reserved" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vechicles">
+              <PropertyRef Name="Vechicle_Id" />
+            </Principal>
+            <Dependent Role="Reserved">
+              <PropertyRef Name="Vechicle_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Cargo_dbModelStoreContainer">
+          <EntitySet Name="Admin" EntityType="Self.Admin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="cargo" EntityType="Self.cargo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="City" EntityType="Self.City" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Complaints" EntityType="Self.Complaints" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="contact_us" EntityType="Self.contact_us" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customer_Balance" EntityType="Self.Customer_Balance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customer_Payments" EntityType="Self.Customer_Payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customers" EntityType="Self.Customers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Driver_Balance" EntityType="Self.Driver_Balance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Driver_Payments" EntityType="Self.Driver_Payments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Drivers" EntityType="Self.Drivers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FeedBack" EntityType="Self.FeedBack" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="gender" EntityType="Self.gender" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="location" EntityType="Self.location" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="login" EntityType="Self.login" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Login_type" EntityType="Self.Login_type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Order_status" EntityType="Self.Order_status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Orders" EntityType="Self.Orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Reserved" EntityType="Self.Reserved" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Ride_Path" EntityType="Self.Ride_Path" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="User_type" EntityType="Self.User_type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vechicles" EntityType="Self.Vechicles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vechicles_Type" EntityType="Self.Vechicles_Type" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="fk_vchtype" Association="Self.fk_vchtype">
+            <End Role="Orders" EntitySet="Orders" />
+            <End Role="Reserved" EntitySet="Reserved" />
+          </AssociationSet>
+          <AssociationSet Name="fk_vctype" Association="Self.fk_vctype">
+            <End Role="Reserved" EntitySet="Reserved" />
+            <End Role="Ride_Path" EntitySet="Ride_Path" />
+          </AssociationSet>
+          <AssociationSet Name="fk_vechtpe" Association="Self.fk_vechtpe">
+            <End Role="Vechicles" EntitySet="Vechicles" />
+            <End Role="Reserved" EntitySet="Reserved" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Cargo_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="Cargo_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Admins" EntityType="Cargo_dbModel.Admin" />
+          <EntitySet Name="cargoes" EntityType="Cargo_dbModel.cargo" />
+          <EntitySet Name="Cities" EntityType="Cargo_dbModel.City" />
+          <EntitySet Name="Complaints" EntityType="Cargo_dbModel.Complaint" />
+          <EntitySet Name="contact_us" EntityType="Cargo_dbModel.contact_us" />
+          <EntitySet Name="Customer_Balance" EntityType="Cargo_dbModel.Customer_Balance" />
+          <EntitySet Name="Customer_Payments" EntityType="Cargo_dbModel.Customer_Payments" />
+          <EntitySet Name="Customers" EntityType="Cargo_dbModel.Customer" />
+          <EntitySet Name="Driver_Balance" EntityType="Cargo_dbModel.Driver_Balance" />
+          <EntitySet Name="Driver_Payments" EntityType="Cargo_dbModel.Driver_Payments" />
+          <EntitySet Name="Drivers" EntityType="Cargo_dbModel.Driver" />
+          <EntitySet Name="FeedBacks" EntityType="Cargo_dbModel.FeedBack" />
+          <EntitySet Name="genders" EntityType="Cargo_dbModel.gender" />
+          <EntitySet Name="logins" EntityType="Cargo_dbModel.login" />
+          <EntitySet Name="Login_type" EntityType="Cargo_dbModel.Login_type" />
+          <EntitySet Name="Reserveds" EntityType="Cargo_dbModel.Reserved" />
+          <EntitySet Name="Ride_Path" EntityType="Cargo_dbModel.Ride_Path" />
+          <EntitySet Name="User_type" EntityType="Cargo_dbModel.User_type" />
+          <EntitySet Name="Vechicles" EntityType="Cargo_dbModel.Vechicle" />
+          <EntitySet Name="Vechicles_Type" EntityType="Cargo_dbModel.Vechicles_Type" />
+          <AssociationSet Name="fk_vctype" Association="Cargo_dbModel.fk_vctype">
+            <End Role="Reserved" EntitySet="Reserveds" />
+            <End Role="Ride_Path" EntitySet="Ride_Path" />
+          </AssociationSet>
+          <AssociationSet Name="fk_vechtpe" Association="Cargo_dbModel.fk_vechtpe">
+            <End Role="Vechicle" EntitySet="Vechicles" />
+            <End Role="Reserved" EntitySet="Reserveds" />
+          </AssociationSet>
+          <EntitySet Name="Order_status" EntityType="Cargo_dbModel.Order_status" />
+          <EntitySet Name="locations" EntityType="Cargo_dbModel.location" />
+          <EntitySet Name="Orders" EntityType="Cargo_dbModel.Order" />
+          <AssociationSet Name="fk_vchtype" Association="Cargo_dbModel.fk_vchtype">
+            <End Role="Order" EntitySet="Orders" />
+            <End Role="Reserved" EntitySet="Reserveds" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="Admin_id" />
+          </Key>
+          <Property Name="Admin_id" Type="Int32" Nullable="false" />
+          <Property Name="First_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Last_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="cargo">
+          <Key>
+            <PropertyRef Name="cargo_Id" />
+          </Key>
+          <Property Name="cargo_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="cargo_type" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="City">
+          <Key>
+            <PropertyRef Name="City_id" />
+          </Key>
+          <Property Name="City_id" Type="Int32" Nullable="false" />
+          <Property Name="City_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Complaint">
+          <Key>
+            <PropertyRef Name="Complaint_id" />
+          </Key>
+          <Property Name="Complaint_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="User_type" Type="Int32" />
+          <Property Name="Driver_id" Type="Int32" />
+          <Property Name="Customer_id" Type="Int32" />
+          <Property Name="Complain" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Complant_DateTime" Type="DateTime" Precision="3" />
+          <Property Name="Complaint_Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Complaint_Remarks" Type="String" MaxLength="5000" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="contact_us">
+          <Key>
+            <PropertyRef Name="contact_id" />
+          </Key>
+          <Property Name="contact_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="contact_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="contact_subject" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="contact_message" Type="String" MaxLength="3000" FixedLength="false" Unicode="false" />
+          <Property Name="contact_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="contact_email" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="contact_reply" Type="String" MaxLength="3000" FixedLength="false" Unicode="false" />
+          <Property Name="contact_datetime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Customer_Balance">
+          <Key>
+            <PropertyRef Name="Balance_id" />
+          </Key>
+          <Property Name="Balance_id" Type="Int32" Nullable="false" />
+          <Property Name="Customer_id" Type="Int32" />
+          <Property Name="Customer_Balance1" Type="String" MaxLength="250" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Customer_Payments">
+          <Key>
+            <PropertyRef Name="Payment_id" />
+          </Key>
+          <Property Name="Payment_id" Type="Int32" Nullable="false" />
+          <Property Name="Customer_id" Type="Int32" />
+          <Property Name="Customer_Fare" Type="String" MaxLength="250" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="Customer_id" />
+          </Key>
+          <Property Name="Customer_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Customer_First_Name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Customer_last_Name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Customer_Email" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Gender_id" Type="Int32" />
+          <Property Name="Date_Of_Birth" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Customer_CNIC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Phone_Number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Country" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Picture_Path" Type="String" MaxLength="100" FixedLength="true" Unicode="false" />
+          <Property Name="City_id" Type="Int32" />
+          <Property Name="fk_login" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Driver_Balance">
+          <Key>
+            <PropertyRef Name="Balance_id" />
+          </Key>
+          <Property Name="Balance_id" Type="Int32" Nullable="false" />
+          <Property Name="Driver_id" Type="Int32" />
+          <Property Name="Driver_Balance1" Type="String" MaxLength="250" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Driver_Payments">
+          <Key>
+            <PropertyRef Name="Payment_id" />
+          </Key>
+          <Property Name="Payment_id" Type="Int32" Nullable="false" />
+          <Property Name="Driver_id" Type="Int32" />
+          <Property Name="Driver_Fare" Type="String" MaxLength="250" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Driver">
+          <Key>
+            <PropertyRef Name="Driver_Id" />
+          </Key>
+          <Property Name="Driver_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Driver_First_Name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_Last_Name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_Father_Name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_CNIC" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_Father_CNIC" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Date_Of_Birth" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Gender_id" Type="Int32" />
+          <Property Name="Nationality" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_local_Adresss" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_permanent_address" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="City_id" Type="Int32" />
+          <Property Name="Country" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Picture_Path" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_Designation" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Experience" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Salary" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Starting_date" Type="DateTime" Precision="3" />
+          <Property Name="End_date" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="License" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Phone_Number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="FeedBack">
+          <Key>
+            <PropertyRef Name="FeedBack_id" />
+          </Key>
+          <Property Name="FeedBack_id" Type="Int32" Nullable="false" />
+          <Property Name="Customer_id" Type="Int32" />
+          <Property Name="Driver_Id" Type="Int32" />
+          <Property Name="User_type" Type="Int32" />
+          <Property Name="Rating" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="gender">
+          <Key>
+            <PropertyRef Name="Gender_Id" />
+          </Key>
+          <Property Name="Gender_Id" Type="Int32" Nullable="false" />
+          <Property Name="Selection" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="login">
+          <Key>
+            <PropertyRef Name="login_id" />
+          </Key>
+          <Property Name="login_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="login_username" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="login_password" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="login_name" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="login_email" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="fk_logintype" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Login_type">
+          <Key>
+            <PropertyRef Name="logintype_id" />
+          </Key>
+          <Property Name="logintype_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="logintype_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Reserved">
+          <Key>
+            <PropertyRef Name="Reservation_Id" />
+          </Key>
+          <Property Name="Reservation_Id" Type="Int32" Nullable="false" />
+          <Property Name="Order_id" Type="Int32" />
+          <Property Name="Customer_id" Type="Int32" />
+          <Property Name="Vechicle_Id" Type="Int32" />
+          <Property Name="Start_Time" Type="Time" Precision="7" />
+          <Property Name="End_Time" Type="Time" Precision="7" />
+          <Property Name="Total_Time" Type="Time" Precision="7" />
+          <Property Name="Total_Fare" Type="String" MaxLength="8000" FixedLength="false" Unicode="false" />
+          <Property Name="Total_Distance" Type="Int32" />
+          <NavigationProperty Name="Ride_Path" Relationship="Cargo_dbModel.fk_vctype" FromRole="Reserved" ToRole="Ride_Path" />
+          <NavigationProperty Name="Vechicle" Relationship="Cargo_dbModel.fk_vechtpe" FromRole="Reserved" ToRole="Vechicle" />
+          <NavigationProperty Name="Order" Relationship="Cargo_dbModel.fk_vchtype" FromRole="Reserved" ToRole="Order" />
+        </EntityType>
+        <EntityType Name="Ride_Path">
+          <Key>
+            <PropertyRef Name="Path_id" />
+          </Key>
+          <Property Name="Path_id" Type="Int32" Nullable="false" />
+          <Property Name="Reserved_id" Type="Int32" />
+          <Property Name="Location_Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Location" Type="Geography" />
+          <NavigationProperty Name="Reserved" Relationship="Cargo_dbModel.fk_vctype" FromRole="Ride_Path" ToRole="Reserved" />
+        </EntityType>
+        <EntityType Name="User_type">
+          <Key>
+            <PropertyRef Name="Type_id" />
+          </Key>
+          <Property Name="Type_id" Type="Int32" Nullable="false" />
+          <Property Name="Type_Name" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Vechicle">
+          <Key>
+            <PropertyRef Name="Vechicle_Id" />
+          </Key>
+          <Property Name="Vechicle_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Vechicle_Name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Vechicle_Model" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="fk_vehicletype" Type="Int32" />
+          <Property Name="Vechical_Number" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Driver_id" Type="Int32" />
+          <NavigationProperty Name="Reserveds" Relationship="Cargo_dbModel.fk_vechtpe" FromRole="Vechicle" ToRole="Reserved" />
+        </EntityType>
+        <EntityType Name="Vechicles_Type">
+          <Key>
+            <PropertyRef Name="Vechicle_type_Id" />
+          </Key>
+          <Property Name="Vechicle_type_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Vechicle_Type" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Max_Weight" Type="Double" />
+          <Property Name="Price_per_km" Type="Double" />
+          <Property Name="Price_per_minute" Type="Double" />
+          <Property Name="Vehicle_icon" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="fk_vctype">
+          <End Type="Cargo_dbModel.Reserved" Role="Reserved" Multiplicity="0..1" />
+          <End Type="Cargo_dbModel.Ride_Path" Role="Ride_Path" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Reserved">
+              <PropertyRef Name="Reservation_Id" />
+            </Principal>
+            <Dependent Role="Ride_Path">
+              <PropertyRef Name="Reserved_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_vechtpe">
+          <End Type="Cargo_dbModel.Vechicle" Role="Vechicle" Multiplicity="0..1" />
+          <End Type="Cargo_dbModel.Reserved" Role="Reserved" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vechicle">
+              <PropertyRef Name="Vechicle_Id" />
+            </Principal>
+            <Dependent Role="Reserved">
+              <PropertyRef Name="Vechicle_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Order_status">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="status_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="location">
+          <Key>
+            <PropertyRef Name="Location_id" />
+          </Key>
+          <Property Name="Location_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Order_id" Type="Int32" />
+          <Property Name="fk_driver" Type="Int32" />
+          <Property Name="lat" Type="Double" />
+          <Property Name="lng" Type="Double" />
+        </EntityType>
+        <EntityType Name="Order">
+          <Key>
+            <PropertyRef Name="Booking_Id" />
+          </Key>
+          <Property Name="Booking_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Customer_id" Type="Int32" />
+          <Property Name="where_from" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Where_to" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Cargo_type" Type="Int32" />
+          <Property Name="Cargo_details" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="fk_vehicletype" Type="Int32" />
+          <Property Name="Cargo_Weight" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Date_Of_Booking" Type="DateTime" Precision="3" />
+          <Property Name="Estimated_Time" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Estimated_Fare" Type="Int32" />
+          <Property Name="Estimated_Distance" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Receiver_Name" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Receiver_Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Receiver_Email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="Receiver_Address" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Source_Address" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Destination_Address" Type="String" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="IsCancel" Type="Int32" Nullable="false" DefaultValue="0" />
+          <Property Name="IsAccepted" Type="Int32" DefaultValue="0" />
+          <Property Name="fk_Driver" Type="Int32" DefaultValue="0" />
+          <Property Name="fk_status" Type="Int32" DefaultValue="0" />
+          <NavigationProperty Name="Reserveds" Relationship="Cargo_dbModel.fk_vchtype" FromRole="Order" ToRole="Reserved" />
+        </EntityType>
+        <Association Name="fk_vchtype">
+          <End Type="Cargo_dbModel.Order" Role="Order" Multiplicity="0..1" />
+          <End Type="Cargo_dbModel.Reserved" Role="Reserved" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order">
+              <PropertyRef Name="Booking_Id" />
+            </Principal>
+            <Dependent Role="Reserved">
+              <PropertyRef Name="Order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Cargo_dbModelStoreContainer" CdmEntityContainer="Cargo_dbEntities">
+          <EntitySetMapping Name="Admins">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Admin">
+              <MappingFragment StoreEntitySet="Admin">
+                <ScalarProperty Name="Last_Name" ColumnName="Last_Name" />
+                <ScalarProperty Name="First_Name" ColumnName="First_Name" />
+                <ScalarProperty Name="Admin_id" ColumnName="Admin_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="cargoes">
+            <EntityTypeMapping TypeName="Cargo_dbModel.cargo">
+              <MappingFragment StoreEntitySet="cargo">
+                <ScalarProperty Name="cargo_type" ColumnName="cargo_type" />
+                <ScalarProperty Name="cargo_Id" ColumnName="cargo_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Cities">
+            <EntityTypeMapping TypeName="Cargo_dbModel.City">
+              <MappingFragment StoreEntitySet="City">
+                <ScalarProperty Name="City_name" ColumnName="City_name" />
+                <ScalarProperty Name="City_id" ColumnName="City_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Complaints">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Complaint">
+              <MappingFragment StoreEntitySet="Complaints">
+                <ScalarProperty Name="Complaint_Remarks" ColumnName="Complaint_Remarks" />
+                <ScalarProperty Name="Complaint_Status" ColumnName="Complaint_Status" />
+                <ScalarProperty Name="Complant_DateTime" ColumnName="Complant_DateTime" />
+                <ScalarProperty Name="Complain" ColumnName="Complain" />
+                <ScalarProperty Name="Customer_id" ColumnName="Customer_id" />
+                <ScalarProperty Name="Driver_id" ColumnName="Driver_id" />
+                <ScalarProperty Name="User_type" ColumnName="User_type" />
+                <ScalarProperty Name="Complaint_id" ColumnName="Complaint_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="contact_us">
+            <EntityTypeMapping TypeName="Cargo_dbModel.contact_us">
+              <MappingFragment StoreEntitySet="contact_us">
+                <ScalarProperty Name="contact_datetime" ColumnName="contact_datetime" />
+                <ScalarProperty Name="contact_reply" ColumnName="contact_reply" />
+                <ScalarProperty Name="contact_email" ColumnName="contact_email" />
+                <ScalarProperty Name="contact_name" ColumnName="contact_name" />
+                <ScalarProperty Name="contact_message" ColumnName="contact_message" />
+                <ScalarProperty Name="contact_subject" ColumnName="contact_subject" />
+                <ScalarProperty Name="contact_number" ColumnName="contact_number" />
+                <ScalarProperty Name="contact_id" ColumnName="contact_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Customer_Balance">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Customer_Balance">
+              <MappingFragment StoreEntitySet="Customer_Balance">
+                <ScalarProperty Name="Customer_Balance1" ColumnName="Customer_Balance" />
+                <ScalarProperty Name="Customer_id" ColumnName="Customer_id" />
+                <ScalarProperty Name="Balance_id" ColumnName="Balance_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Customer_Payments">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Customer_Payments">
+              <MappingFragment StoreEntitySet="Customer_Payments">
+                <ScalarProperty Name="Customer_Fare" ColumnName="Customer_Fare" />
+                <ScalarProperty Name="Customer_id" ColumnName="Customer_id" />
+                <ScalarProperty Name="Payment_id" ColumnName="Payment_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Customers">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Customer">
+              <MappingFragment StoreEntitySet="Customers">
+                <ScalarProperty Name="fk_login" ColumnName="fk_login" />
+                <ScalarProperty Name="City_id" ColumnName="City_id" />
+                <ScalarProperty Name="Picture_Path" ColumnName="Picture_Path" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="Phone_Number" ColumnName="Phone_Number" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Customer_CNIC" ColumnName="Customer_CNIC" />
+                <ScalarProperty Name="Date_Of_Birth" ColumnName="Date_Of_Birth" />
+                <ScalarProperty Name="Gender_id" ColumnName="Gender_id" />
+                <ScalarProperty Name="Customer_Email" ColumnName="Customer_Email" />
+                <ScalarProperty Name="Customer_last_Name" ColumnName="Customer_last_Name" />
+                <ScalarProperty Name="Customer_First_Name" ColumnName="Customer_First_Name" />
+                <ScalarProperty Name="Customer_id" ColumnName="Customer_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Driver_Balance">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Driver_Balance">
+              <MappingFragment StoreEntitySet="Driver_Balance">
+                <ScalarProperty Name="Driver_Balance1" ColumnName="Driver_Balance" />
+                <ScalarProperty Name="Driver_id" ColumnName="Driver_id" />
+                <ScalarProperty Name="Balance_id" ColumnName="Balance_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Driver_Payments">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Driver_Payments">
+              <MappingFragment StoreEntitySet="Driver_Payments">
+                <ScalarProperty Name="Driver_Fare" ColumnName="Driver_Fare" />
+                <ScalarProperty Name="Driver_id" ColumnName="Driver_id" />
+                <ScalarProperty Name="Payment_id" ColumnName="Payment_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Drivers">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Driver">
+              <MappingFragment StoreEntitySet="Drivers">
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone_Number" ColumnName="Phone_Number" />
+                <ScalarProperty Name="License" ColumnName="License" />
+                <ScalarProperty Name="End_date" ColumnName="End_date" />
+                <ScalarProperty Name="Starting_date" ColumnName="Starting_date" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="Experience" ColumnName="Experience" />
+                <ScalarProperty Name="Driver_Designation" ColumnName="Driver_Designation" />
+                <ScalarProperty Name="Picture_Path" ColumnName="Picture_Path" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="City_id" ColumnName="City_id" />
+                <ScalarProperty Name="Driver_permanent_address" ColumnName="Driver_permanent_address" />
+                <ScalarProperty Name="Driver_local_Adresss" ColumnName="Driver_local_Adresss" />
+                <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+                <ScalarProperty Name="Gender_id" ColumnName="Gender_id" />
+                <ScalarProperty Name="Date_Of_Birth" ColumnName="Date_Of_Birth" />
+                <ScalarProperty Name="Driver_Father_CNIC" ColumnName="Driver_Father_CNIC" />
+                <ScalarProperty Name="Driver_CNIC" ColumnName="Driver_CNIC" />
+                <ScalarProperty Name="Driver_Father_Name" ColumnName="Driver_Father_Name" />
+                <ScalarProperty Name="Driver_Last_Name" ColumnName="Driver_Last_Name" />
+                <ScalarProperty Name="Driver_First_Name" ColumnName="Driver_First_Name" />
+                <ScalarProperty Name="Driver_Id" ColumnName="Driver_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FeedBacks">
+            <EntityTypeMapping TypeName="Cargo_dbModel.FeedBack">
+              <MappingFragment StoreEntitySet="FeedBack">
+                <ScalarProperty Name="Rating" ColumnName="Rating" />
+                <ScalarProperty Name="User_type" ColumnName="User_type" />
+                <ScalarProperty Name="Driver_Id" ColumnName="Driver_Id" />
+                <ScalarProperty Name="Customer_id" ColumnName="Customer_id" />
+                <ScalarProperty Name="FeedBack_id" ColumnName="FeedBack_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="genders">
+            <EntityTypeMapping TypeName="Cargo_dbModel.gender">
+              <MappingFragment StoreEntitySet="gender">
+                <ScalarProperty Name="Selection" ColumnName="Selection" />
+                <ScalarProperty Name="Gender_Id" ColumnName="Gender_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="logins">
+            <EntityTypeMapping TypeName="Cargo_dbModel.login">
+              <MappingFragment StoreEntitySet="login">
+                <ScalarProperty Name="fk_logintype" ColumnName="fk_logintype" />
+                <ScalarProperty Name="login_email" ColumnName="login_email" />
+                <ScalarProperty Name="login_name" ColumnName="login_name" />
+                <ScalarProperty Name="login_password" ColumnName="login_password" />
+                <ScalarProperty Name="login_username" ColumnName="login_username" />
+                <ScalarProperty Name="login_id" ColumnName="login_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Login_type">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Login_type">
+              <MappingFragment StoreEntitySet="Login_type">
+                <ScalarProperty Name="logintype_name" ColumnName="logintype_name" />
+                <ScalarProperty Name="logintype_id" ColumnName="logintype_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Reserveds">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Reserved">
+              <MappingFragment StoreEntitySet="Reserved">
+                <ScalarProperty Name="Total_Distance" ColumnName="Total_Distance" />
+                <ScalarProperty Name="Total_Fare" ColumnName="Total_Fare" />
+                <ScalarProperty Name="Total_Time" ColumnName="Total_Time" />
+                <ScalarProperty Name="End_Time" ColumnName="End_Time" />
+                <ScalarProperty Name="Start_Time" ColumnName="Start_Time" />
+                <ScalarProperty Name="Vechicle_Id" ColumnName="Vechicle_Id" />
+                <ScalarProperty Name="Customer_id" ColumnName="Customer_id" />
+                <ScalarProperty Name="Order_id" ColumnName="Order_id" />
+                <ScalarProperty Name="Reservation_Id" ColumnName="Reservation_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Ride_Path">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Ride_Path">
+              <MappingFragment StoreEntitySet="Ride_Path">
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="Location_Name" ColumnName="Location_Name" />
+                <ScalarProperty Name="Reserved_id" ColumnName="Reserved_id" />
+                <ScalarProperty Name="Path_id" ColumnName="Path_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="User_type">
+            <EntityTypeMapping TypeName="Cargo_dbModel.User_type">
+              <MappingFragment StoreEntitySet="User_type">
+                <ScalarProperty Name="Type_Name" ColumnName="Type_Name" />
+                <ScalarProperty Name="Type_id" ColumnName="Type_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vechicles">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Vechicle">
+              <MappingFragment StoreEntitySet="Vechicles">
+                <ScalarProperty Name="Driver_id" ColumnName="Driver_id" />
+                <ScalarProperty Name="Vechical_Number" ColumnName="Vechical_Number" />
+                <ScalarProperty Name="fk_vehicletype" ColumnName="fk_vehicletype" />
+                <ScalarProperty Name="Vechicle_Model" ColumnName="Vechicle_Model" />
+                <ScalarProperty Name="Vechicle_Name" ColumnName="Vechicle_Name" />
+                <ScalarProperty Name="Vechicle_Id" ColumnName="Vechicle_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vechicles_Type">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Vechicles_Type">
+              <MappingFragment StoreEntitySet="Vechicles_Type">
+                <ScalarProperty Name="Vehicle_icon" ColumnName="Vehicle_icon" />
+                <ScalarProperty Name="Price_per_minute" ColumnName="Price_per_minute" />
+                <ScalarProperty Name="Price_per_km" ColumnName="Price_per_km" />
+                <ScalarProperty Name="Max_Weight" ColumnName="Max_Weight" />
+                <ScalarProperty Name="Vechicle_Type" ColumnName="Vechicle_Type" />
+                <ScalarProperty Name="Vechicle_type_Id" ColumnName="Vechicle_type_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Order_status">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Order_status">
+              <MappingFragment StoreEntitySet="Order_status">
+                <ScalarProperty Name="status_name" ColumnName="status_name" />
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="locations">
+            <EntityTypeMapping TypeName="Cargo_dbModel.location">
+              <MappingFragment StoreEntitySet="location">
+                <ScalarProperty Name="lng" ColumnName="lng" />
+                <ScalarProperty Name="lat" ColumnName="lat" />
+                <ScalarProperty Name="fk_driver" ColumnName="fk_driver" />
+                <ScalarProperty Name="Order_id" ColumnName="Order_id" />
+                <ScalarProperty Name="Location_id" ColumnName="Location_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Orders">
+            <EntityTypeMapping TypeName="Cargo_dbModel.Order">
+              <MappingFragment StoreEntitySet="Orders">
+                <ScalarProperty Name="fk_status" ColumnName="fk_status" />
+                <ScalarProperty Name="fk_Driver" ColumnName="fk_Driver" />
+                <ScalarProperty Name="IsAccepted" ColumnName="IsAccepted" />
+                <ScalarProperty Name="IsCancel" ColumnName="IsCancel" />
+                <ScalarProperty Name="Destination_Address" ColumnName="Destination_Address" />
+                <ScalarProperty Name="Source_Address" ColumnName="Source_Address" />
+                <ScalarProperty Name="Receiver_Address" ColumnName="Receiver_Address" />
+                <ScalarProperty Name="Receiver_Email" ColumnName="Receiver_Email" />
+                <ScalarProperty Name="Receiver_Phone" ColumnName="Receiver_Phone" />
+                <ScalarProperty Name="Receiver_Name" ColumnName="Receiver_Name" />
+                <ScalarProperty Name="Estimated_Distance" ColumnName="Estimated_Distance" />
+                <ScalarProperty Name="Estimated_Fare" ColumnName="Estimated_Fare" />
+                <ScalarProperty Name="Estimated_Time" ColumnName="Estimated_Time" />
+                <ScalarProperty Name="Date_Of_Booking" ColumnName="Date_Of_Booking" />
+                <ScalarProperty Name="Cargo_Weight" ColumnName="Cargo_Weight" />
+                <ScalarProperty Name="fk_vehicletype" ColumnName="fk_vehicletype" />
+                <ScalarProperty Name="Cargo_details" ColumnName="Cargo_details" />
+                <ScalarProperty Name="Cargo_type" ColumnName="Cargo_type" />
+                <ScalarProperty Name="Where_to" ColumnName="Where_to" />
+                <ScalarProperty Name="where_from" ColumnName="where_from" />
+                <ScalarProperty Name="Customer_id" ColumnName="Customer_id" />
+                <ScalarProperty Name="Booking_Id" ColumnName="Booking_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

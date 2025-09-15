@@ -1,0 +1,477 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{842EBC3F-83C3-427B-8170-2E852767133D}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>swift</RootNamespace>
+    <AssemblyName>swift</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=__MvcPagesVersion__, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.2\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.2\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.2\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.1.0\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.1.0\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.1.0\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin">
+      <HintPath>..\packages\Microsoft.Owin.3.0.0\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.0\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.0\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.0.0\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.0\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.0\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.0.0\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.0.0\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.0.0\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\CustomerController.cs" />
+    <Compile Include="Controllers\DriverController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AdminComplaintList.cs" />
+    <Compile Include="Models\AdminList.cs" />
+    <Compile Include="Models\AfterBookingViewModel.cs" />
+    <Compile Include="Models\AfterRequestViewModel.cs" />
+    <Compile Include="Models\complaintData.cs" />
+    <Compile Include="Models\Order_status.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RequesData.cs" />
+    <Compile Include="Models\RequestViewModel.cs" />
+    <Compile Include="Models\Rides.cs" />
+    <Compile Include="Models\SignupViewModels.cs" />
+    <Compile Include="Models\CompliantsViewModel.cs" />
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\Admin.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\BookingViewModel.cs" />
+    <Compile Include="Models\cargo.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CargoApp.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CargoApp.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CargoApp.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CargoApp.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CargoApp.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\City.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Complaint.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\contact_us.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customer.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customer_Balance.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customer_Payments.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Driver.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Driver_Balance.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Driver_Payments.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FeedBack.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\gender.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\location.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\login.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Login_type.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Order.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Reserved.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Ride_Path.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TotalRides.cs" />
+    <Compile Include="Models\User_type.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Vechicle.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Vechicles_Type.cs">
+      <DependentUpon>CargoApp.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\AdminLTE.css" />
+    <Content Include="Content\animate.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap2.css" />
+    <Content Include="Content\datepicker3.css" />
+    <Content Include="Content\font-awesome.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\half-slider.css" />
+    <Content Include="Content\images\sort_asc.png" />
+    <Content Include="Content\images\sort_asc_disabled.png" />
+    <Content Include="Content\images\sort_both.png" />
+    <Content Include="Content\images\sort_desc.png" />
+    <Content Include="Content\images\sort_desc_disabled.png" />
+    <Content Include="Content\orange%402x.png" />
+    <Content Include="Content\orange.css" />
+    <Content Include="Content\orange.png" />
+    <Content Include="Content\skins\skin-black.css" />
+    <Content Include="Content\skins\skin-black.min.css" />
+    <Content Include="Content\StarRating\star-rating.css" />
+    <Content Include="Content\StarRating\theme.css" />
+    <Content Include="Content\style.css" />
+    <Content Include="Content\style1.css" />
+    <Content Include="Content\touchTouch.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="images\1.jpg" />
+    <Content Include="images\1.png" />
+    <Content Include="images\2.jpg" />
+    <Content Include="images\3.JPG" />
+    <Content Include="images\3.png" />
+    <Content Include="images\4.JPG" />
+    <Content Include="images\4.png" />
+    <Content Include="images\4a.png" />
+    <Content Include="images\4b.jpg" />
+    <Content Include="images\4c.png" />
+    <Content Include="images\7.JPG" />
+    <Content Include="images\avatar5.png" />
+    <Content Include="images\banner1.jpg" />
+    <Content Include="images\car.jpg" />
+    <Content Include="images\cargo.jpg" />
+    <Content Include="images\rickshaw.jpg" />
+    <Content Include="images\truck.jpg" />
+    <Content Include="images\wagon.png" />
+    <Content Include="Content\dataTables.bootstrap.css" />
+    <Content Include="Scripts\datatables\dataTables.bootstrap.js" />
+    <Content Include="Scripts\datatables\jquery.dataTables.js" />
+    <Content Include="Scripts\adminlte.js" />
+    <Content Include="Scripts\app.js" />
+    <Content Include="Scripts\bootstrap-datepicker.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap2.js" />
+    <Content Include="Scripts\easing.js" />
+    <Content Include="Scripts\icheck.js" />
+    <Content Include="Scripts\input-mask\inputmask.date.extensions.js" />
+    <Content Include="Scripts\input-mask\inputmask.extensions.js" />
+    <Content Include="Scripts\input-mask\inputmask.js" />
+    <Content Include="Scripts\input-mask\inputmask.numeric.extensions.js" />
+    <Content Include="Scripts\input-mask\inputmask.regex.extensions.js" />
+    <Content Include="Scripts\input-mask\jquery.inputmask.date.extensions.js" />
+    <Content Include="Scripts\input-mask\jquery.inputmask.extensions.js" />
+    <Content Include="Scripts\input-mask\jquery.inputmask.js" />
+    <Content Include="Scripts\input-mask\jquery.inputmask.min.js" />
+    <Content Include="Scripts\input-mask\jquery.inputmask.numeric.extensions.js" />
+    <Content Include="Scripts\input-mask\jquery.inputmask.phone.extensions.js" />
+    <Content Include="Scripts\input-mask\jquery.inputmask.regex.extensions.js" />
+    <Content Include="Scripts\input-mask\phone-codes\readme.txt" />
+    <Content Include="Scripts\jquery-2.2.3.min.js" />
+    <Content Include="Scripts\jquery.js" />
+    <Content Include="Scripts\jquery.fancybox.js" />
+    <Content Include="Scripts\move-top.js" />
+    <Content Include="Scripts\responsiveslides.min.js" />
+    <Content Include="Scripts\StarRating\locales\ar.js" />
+    <Content Include="Scripts\StarRating\locales\de.js" />
+    <Content Include="Scripts\StarRating\locales\es.js" />
+    <Content Include="Scripts\StarRating\locales\fa.js" />
+    <Content Include="Scripts\StarRating\locales\fr.js" />
+    <Content Include="Scripts\StarRating\locales\it.js" />
+    <Content Include="Scripts\StarRating\locales\ko.js" />
+    <Content Include="Scripts\StarRating\locales\LANG.js" />
+    <Content Include="Scripts\StarRating\locales\pl.js" />
+    <Content Include="Scripts\StarRating\locales\pt-BR.js" />
+    <Content Include="Scripts\StarRating\locales\ro.js" />
+    <Content Include="Scripts\StarRating\locales\ru.js" />
+    <Content Include="Scripts\StarRating\locales\tr.js" />
+    <Content Include="Scripts\StarRating\locales\ua.js" />
+    <Content Include="Scripts\StarRating\locales\zh.js" />
+    <Content Include="Scripts\StarRating\star-rating.js" />
+    <Content Include="Scripts\StarRating\theme.js" />
+    <Content Include="Scripts\wow.min.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\Lockout.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="images\Thumbs.db" />
+    <Content Include="Content\adminlte.css.map" />
+    <EntityDeploy Include="Models\CargoApp.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>CargoApp.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\CargoApp.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CargoApp.edmx</DependentUpon>
+      <LastGenOutput>CargoApp.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\CargoApp.edmx.diagram">
+      <DependentUpon>CargoApp.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\CargoApp.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CargoApp.edmx</DependentUpon>
+      <LastGenOutput>CargoApp.cs</LastGenOutput>
+    </Content>
+    <None Include="Project_Readme.html" />
+    <Content Include="Scripts\input-mask\phone-codes\phone-be.json" />
+    <Content Include="Scripts\input-mask\phone-codes\phone-codes.json" />
+    <Content Include="Views\Home\login.cshtml" />
+    <Content Include="Views\Home\signup.cshtml" />
+    <Content Include="Views\Home\recoverPassword.cshtml" />
+    <Content Include="Views\Home\DriverLogin.cshtml" />
+    <Content Include="Views\Shared\_LayoutAdmin.cshtml" />
+    <Content Include="Views\Admin\Dashboard.cshtml" />
+    <Content Include="Views\Admin\ContactUsList.cshtml" />
+    <Content Include="Views\Shared\UserPartial.cshtml" />
+    <Content Include="Views\Customer\Booking.cshtml" />
+    <Content Include="Views\Driver\Requests.cshtml" />
+    <Content Include="Views\Customer\CustomerCompliant.cshtml" />
+    <Content Include="Views\Customer\CustomerProfile.cshtml" />
+    <Content Include="Views\Driver\DriverCompliant.cshtml" />
+    <Content Include="Views\Admin\DriverCompliantList.cshtml" />
+    <Content Include="Views\Admin\CustomerCompliantList.cshtml" />
+    <Content Include="Views\Driver\AfterRequest.cshtml" />
+    <Content Include="Views\Customer\AfterBooking.cshtml" />
+    <Content Include="Views\Customer\BookingList.cshtml" />
+    <Content Include="Views\Admin\TotalCustomer.cshtml" />
+    <Content Include="Views\Admin\TotalDriver.cshtml" />
+    <Content Include="Views\Admin\TotalOrders.cshtml" />
+    <Content Include="Views\Admin\TotalCompliants.cshtml" />
+    <Content Include="Views\Customer\TotalRides.cshtml" />
+    <Content Include="Views\Driver\DriverProfile.cshtml" />
+    <Content Include="Views\Driver\TotalRides.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>11901</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:10649/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>
